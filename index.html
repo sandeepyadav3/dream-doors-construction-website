@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream Doors Constructions — Turnkey Home Construction in Bengaluru</title>
+  <meta name="description" content="Your Dreams, Our Execution. Turnkey residential home construction in Bengaluru by Dream Doors Constructions. Transparent packages from ₹1,899/sq.ft." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link" aria-label="Dream Doors Constructions Home">
+        <img src="assets/ddc-logo-light.png" alt="Dream Doors Constructions" class="brand-logo brand-logo-light" />
+        <img src="assets/ddc-logo-dark.png" alt="Dream Doors Constructions" class="brand-logo brand-logo-dark" />
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#packages">3D Package Tour</a>
+        <a href="#projects">Our Work</a>
+        <a href="#compare">Compare</a>
+        <a href="#calculator">Cost Calculator</a>
+        <a href="#brands">Brands</a>
+        <a href="#process">How It Works</a>
+        <a href="#faqs">FAQs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+919019262316" class="nav-phone">+91-9019262316</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Free Consultation</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <img src="assets/hero-villa.jpg" alt="Modern independent home in Bengaluru built with warm teak and glass" />
+    </div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Turnkey Home Construction · Bengaluru</div>
+        <h1 class="hero-title">Your Dreams,<br />Our Execution.</h1>
+        <p class="hero-subtitle">
+          Find the way to your perfect home. End-to-end residential construction in Bengaluru with transparent per-sq.ft packages starting at <strong>₹1,899/sq.ft</strong>, software visualisation, and customisable raw materials.
+        </p>
+        <div class="hero-pillars">Quality &middot; Trust &middot; Assurance</div>
+        <div class="hero-cta-row">
+          <a href="#packages" class="btn btn-primary">Take the 3D Package Tour</a>
+          <a href="#calculator" class="btn btn-outline-light">Estimate Your Home Cost</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2>Start Your Dream Home</h2>
+        <p>Get a free consultation &amp; custom quote for your Bengaluru plot.</p>
+        <form id="heroQuoteForm" class="form-grid">
+          <div class="field">
+            <label for="hqName">Your Name *</label>
+            <input id="hqName" name="name" type="text" placeholder="e.g., Karthik Rao" required />
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="hqPhone">Phone / WhatsApp *</label>
+              <input id="hqPhone" name="phone" type="tel" placeholder="+91 98XXX XXXXX" required />
+            </div>
+            <div class="field">
+              <label for="hqArea">Plot Location (Bengaluru)</label>
+              <input id="hqArea" name="location" type="text" placeholder="e.g., Whitefield / HSR" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="hqPlot">Plot Size</label>
+              <select id="hqPlot" name="plotSize">
+                <option value="30x40 (1,200 sqft)">30' &times; 40' (1,200 sqft)</option>
+                <option value="30x50 (1,500 sqft)">30' &times; 50' (1,500 sqft)</option>
+                <option value="40x60 (2,400 sqft)">40' &times; 60' (2,400 sqft)</option>
+                <option value="Custom Plot Size">Custom Plot Size</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hqPackage">Interested Package</label>
+              <select id="hqPackage" name="pkg">
+                <option value="Fundamental (₹1,899/sqft)">Fundamental (₹1,899/sqft)</option>
+                <option value="Superior (₹2,049/sqft)">Superior (₹2,049/sqft)</option>
+                <option value="Premium (₹2,199/sqft)" selected>Premium (₹2,199/sqft)</option>
+                <option value="Grandeur (₹2,349/sqft)">Grandeur (₹2,349/sqft)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+            Get Free Estimate via WhatsApp
+          </button>
+          <div class="form-note">Direct connect with Dream Doors Constructions (+91-9019262316)</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Stats Strip -->
+  <section class="stats-strip" aria-label="Company highlights">
+    <div class="container">
+      <div class="stats-grid" id="statsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Why Dream Doors Constructions -->
+  <section class="section" id="why-us">
+    <div class="container">
+      <div class="section-header center">
+        <div class="eyebrow">Built on Trust · Delivered with Quality</div>
+        <h2 class="section-title">Building Not Just Structures,<br />But Lasting Relationships</h2>
+        <p class="section-lead">
+          Every Dream Doors home combines experienced on-site engineering, clear visual planning, and honest material specifications.
+        </p>
+      </div>
+      <div class="usp-grid" id="uspGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SIGNATURE SECTION: 3D Walkthrough-Style Package Tour + 360° Room Views
+       ======================================================================== -->
+  <section id="packages" aria-label="Interactive 3D Home Construction Package Tour">
+    <div class="tour-intro">
+      <div class="container">
+        <div class="tour-header-row">
+          <div class="section-header">
+            <div class="eyebrow">3D Walkthrough &amp; 360° Package Tour</div>
+            <h2 class="section-title">Walk Through Every Room Before You Build</h2>
+            <p class="section-lead">
+              Scroll to glide room-to-room, switch packages to see real finish upgrades from <strong>Fundamental</strong> to <strong>Grandeur</strong>, or click <strong>360° View</strong> on any stop to look around the room.
+            </p>
+          </div>
+          <a href="#compare" class="btn btn-outline-light">Compare Packages &darr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Package Selector Bar -->
+    <div class="package-bar-wrap">
+      <div class="container package-bar">
+        <div class="package-tabs" id="packageTabs" role="tablist" aria-label="Construction Packages"></div>
+        <div class="package-bar-right">
+          <button type="button" class="tour-restart-btn" id="tourRestartBtn" title="Jump back to Stop 01">
+            &#8634; Start Over
+          </button>
+          <div class="tour-room-badge" id="tourRoomBadge">
+            Walkthrough: <strong id="activeRoomLabel">01 / 08 · Structure</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brochure 5-Column Package Quick Summary -->
+    <div class="pkg-summary-strip">
+      <div class="container">
+        <p class="pkg-summary-tagline" id="pkgSummaryTagline"></p>
+        <div class="pkg-summary-grid" id="pkgSummaryGrid"></div>
+      </div>
+    </div>
+
+    <!-- 3D Scroll-Driven Architectural Walkthrough Stage -->
+    <div class="tour-stage-wrapper" id="tourStageWrapper">
+      <div class="tour-sticky-bg" id="tourStickyBg">
+        <!-- 3D Camera Rig with Dolly-Zoom Layers -->
+        <div class="tour-3d-rig" id="tour3dRig">
+          <div id="tourBgStack"></div>
+        </div>
+        <div class="tour-bg-scrim"></div>
+
+        <!-- Tier Visualisation Indicator -->
+        <div class="tier-visual-badge" id="tierVisualBadge">
+          <span class="tier-visual-dot"></span>
+          <span id="tierVisualText">Fundamental Tier Visuals</span>
+        </div>
+
+        <!-- Matterport-Style Pulsing Floor/Doorway Puck + Quick 360° Left/Right Arrows -->
+        <div class="tour-hotspot-cluster" id="tourHotspotCluster">
+          <button type="button" class="tour-hotspot-puck" id="tourHotspotPuck" aria-label="Step into next room">
+            <span class="puck-ring" aria-hidden="true"></span>
+            <span class="puck-label" id="puckLabel">Walk into Kitchen &rarr;</span>
+          </button>
+          <div class="tour-hotspot-360-bar" role="group" aria-label="Explore this room in 360 degrees">
+            <button type="button" class="hotspot-arrow-btn" id="hotspotPanLeft" title="Look left in 360°" aria-label="Look left in 360 degrees">&lsaquo;</button>
+            <button type="button" class="hotspot-360-label" id="hotspotOpen360" title="Open full 360° room view">&#8635; 360&deg; View</button>
+            <button type="button" class="hotspot-arrow-btn" id="hotspotPanRight" title="Look right in 360°" aria-label="Look right in 360 degrees">&rsaquo;</button>
+          </div>
+        </div>
+
+        <!-- Right-side HUD: Room Info + Interactive Mini-Floorplan + Controls -->
+        <div class="tour-hud">
+          <div class="tour-hud-caption">
+            <span class="tour-hud-step" id="hudStep">ROOM 01 OF 08</span>
+            <h3 class="tour-hud-title" id="hudTitle">The Structural Core</h3>
+            <p class="tour-hud-desc" id="hudDesc"></p>
+          </div>
+
+          <!-- Interactive SVG Architectural Mini-Floorplan -->
+          <div class="tour-floorplan-card" aria-label="Interactive Home Floorplan">
+            <div class="floorplan-header">
+              <span>Interactive Floorplan</span>
+              <span style="color: var(--terracotta);">3D Tour</span>
+            </div>
+            <svg class="floorplan-svg" viewBox="0 0 240 156" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="10" width="220" height="136" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+
+              <rect class="fp-room" data-fp-room="bathroom" x="14" y="14" width="66" height="58" rx="3" />
+              <text class="fp-label" x="47" y="46" text-anchor="middle">05 BATH</text>
+
+              <rect class="fp-room" data-fp-room="paint" x="84" y="14" width="54" height="44" rx="3" />
+              <text class="fp-label" x="111" y="39" text-anchor="middle">06 PAINT</text>
+
+              <rect class="fp-room" data-fp-room="kitchen" x="142" y="14" width="84" height="58" rx="3" />
+              <text class="fp-label" x="184" y="46" text-anchor="middle">02 KITCHEN</text>
+
+              <rect class="fp-room" data-fp-room="electrical" x="84" y="62" width="54" height="42" rx="3" />
+              <text class="fp-label" x="111" y="86" text-anchor="middle">04 ELEC</text>
+
+              <rect class="fp-room" data-fp-room="flooring" x="142" y="76" width="84" height="36" rx="3" />
+              <text class="fp-label" x="184" y="97" text-anchor="middle">07 FLOOR</text>
+
+              <rect class="fp-room active" data-fp-room="structure" x="14" y="76" width="66" height="66" rx="3" />
+              <text class="fp-label" x="47" y="112" text-anchor="middle">01 STRUCT</text>
+
+              <rect class="fp-room" data-fp-room="doorsWindows" x="84" y="108" width="68" height="34" rx="3" />
+              <text class="fp-label" x="118" y="128" text-anchor="middle">03 DOORS</text>
+
+              <rect class="fp-room" data-fp-room="miscellaneous" x="156" y="116" width="70" height="26" rx="3" />
+              <text class="fp-label" x="191" y="132" text-anchor="middle">08 EXT</text>
+
+              <path d="M42 122 L175 45 L112 126 L105 78 L48 45 L96 45 L162 98 L204 128"
+                    fill="none" stroke="rgba(232,77,28,0.35)" stroke-width="1.2" stroke-dasharray="3 3" pointer-events="none" />
+
+              <g class="fp-camera-group" id="fpCameraMarker" transform="translate(42, 122) rotate(-40)">
+                <polygon points="0,0 18,-10 18,10" fill="rgba(232,77,28,0.42)" />
+                <circle cx="0" cy="0" r="5" fill="#E84D1C" stroke="#FFFFFF" stroke-width="1.8" />
+              </g>
+            </svg>
+          </div>
+
+        </div>
+
+        <!-- Centered Bottom Walkthrough Dock (clear of bottom-right WhatsApp button) -->
+        <div class="tour-controls-dock">
+          <div class="tour-controls-bar" role="group" aria-label="Walkthrough navigation">
+            <button type="button" class="tour-ctrl-btn" id="tourPrevBtn">&larr; Prev</button>
+            <button type="button" class="tour-ctrl-btn pano-btn" id="tourHud360Btn">&#8635; 360&deg; View</button>
+            <button type="button" class="tour-ctrl-btn primary" id="tourAutoBtn">&#9654; Auto-Tour</button>
+            <button type="button" class="tour-ctrl-btn" id="tourNextBtn">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrolling Room Specification Chapters -->
+      <div class="container tour-chapters" id="tourChapters"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       BUMPED UP: Our Work & Homeowner Stories right after the 3D Tour
+       ======================================================================== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Our Work <span class="placeholder-tag">Draft Placeholders</span></div>
+        <h2 class="section-title">Featured Residences in Bengaluru</h2>
+        <p class="section-lead">
+          Swap these sample cards in <code>data.js</code> with your real completed Bengaluru homes, plot sizes, and site photographs.
+        </p>
+      </div>
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="testimonials">
+    <div class="container">
+      <div class="section-header center">
+        <div class="eyebrow">Homeowner Stories <span class="placeholder-tag">Draft Placeholders</span></div>
+        <h2 class="section-title">What Families Say About Building With Us</h2>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Side-by-Side Comparison (Y-Axis Packages + Custom Picker) -->
+  <section class="section" id="compare">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Custom Specification Matrix</div>
+        <h2 class="section-title">Compare Any Packages Side by Side</h2>
+        <p class="section-lead">
+          Pick just the packages you want (e.g., Fundamental vs. Premium), switch between section tabs with packages cleanly aligned on the Y-axis, or flip the table orientation anytime.
+        </p>
+      </div>
+
+      <div class="compare-toolbar">
+        <div class="compare-toolbar-row">
+          <div>
+            <span class="toolbar-group-label">1. Select Packages to Compare</span>
+            <div class="pkg-picker-pills" id="pkgPickerPills"></div>
+          </div>
+
+          <div>
+            <span class="toolbar-group-label">Table Orientation</span>
+            <div class="orientation-switch" role="group" aria-label="Table Orientation">
+              <button type="button" class="orient-btn active" data-orient="rows">Packages on Y-Axis</button>
+              <button type="button" class="orient-btn" data-orient="cols">Packages on X-Axis</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-toolbar-row" style="padding-top: 14px; border-top: 1px solid var(--border);">
+          <div>
+            <span class="toolbar-group-label">2. Choose Specification Category</span>
+            <div class="filter-pills" id="compareFilterPills"></div>
+          </div>
+
+          <label class="diff-toggle">
+            <input type="checkbox" id="diffOnlyToggle" />
+            <span>Show differences only</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table" id="compareTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Construction Cost Calculator -->
+  <section class="section section-alt" id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Instant Budget Planner</div>
+        <h2 class="section-title">Bengaluru Home Construction Cost Calculator</h2>
+        <p class="section-lead">
+          Estimate your turnkey build cost using Dream Doors Constructions' exact brochure rates.
+        </p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <label style="display:block; font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:10px;">
+            Quick Bengaluru Plot Presets
+          </label>
+          <div class="calc-presets" id="calcPresets">
+            <button type="button" class="preset-btn" data-sqft="1800">30&times;40 · G+1 (1,800 sqft)</button>
+            <button type="button" class="preset-btn active" data-sqft="2600">30&times;40 · G+2 (2,600 sqft)</button>
+            <button type="button" class="preset-btn" data-sqft="3400">30&times;50 · G+2 (3,400 sqft)</button>
+            <button type="button" class="preset-btn" data-sqft="4800">40&times;60 · G+2 (4,800 sqft)</button>
+          </div>
+
+          <div class="field" style="margin-bottom: 24px;">
+            <div class="range-header">
+              <label for="calcSqftRange" style="margin:0;">Estimated Built-Up Area (sq.ft)</label>
+              <span class="range-value" id="calcSqftDisplay">2,600 sq.ft</span>
+            </div>
+            <input type="range" id="calcSqftRange" min="800" max="8000" step="50" value="2600" />
+            <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--muted); margin-top:4px;">
+              <span>800 sq.ft</span>
+              <span>8,000 sq.ft</span>
+            </div>
+          </div>
+
+          <div class="form-row-2" style="margin-bottom: 24px;">
+            <div class="field">
+              <label for="calcSqftInput">Or enter exact sq.ft</label>
+              <input type="number" id="calcSqftInput" min="500" max="20000" value="2600" />
+            </div>
+            <div class="field">
+              <label for="calcFloors">Number of Floors</label>
+              <select id="calcFloors">
+                <option value="G+1">Ground + 1 Floor</option>
+                <option value="G+2" selected>Ground + 2 Floors</option>
+                <option value="G+3">Ground + 3 Floors</option>
+                <option value="G+4">Ground + 4 Floors</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px;">Choose Construction Package</label>
+            <div class="calc-pkg-cards" id="calcPkgCards"></div>
+          </div>
+        </div>
+
+        <div class="calc-result-card">
+          <div class="calc-total-label">Estimated Turnkey Build Cost</div>
+          <div class="calc-total-amount" id="calcTotalShort">₹57.17 Lakhs</div>
+          <div class="calc-total-sub" id="calcTotalExact">Exact: ₹57,17,400</div>
+
+          <div class="calc-breakdown">
+            <div class="calc-row">
+              <span>Selected Package</span>
+              <strong id="calcResPkg">Premium</strong>
+            </div>
+            <div class="calc-row">
+              <span>Rate per sq.ft</span>
+              <strong id="calcResRate">₹2,199 / sq.ft</strong>
+            </div>
+            <div class="calc-row">
+              <span>Built-up Area</span>
+              <strong id="calcResArea">2,600 sq.ft (G+2)</strong>
+            </div>
+            <div class="calc-row">
+              <span>Floor-to-Floor Height</span>
+              <strong id="calcResHeight">10'6"</strong>
+            </div>
+            <div class="calc-row">
+              <span>Underground Sump</span>
+              <strong id="calcResSump">9,000 L</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="calcWhatsAppBtn" style="width:100%;">
+            Send This Estimate on WhatsApp
+          </button>
+          <p class="calc-disclaimer">
+            * Indicative estimate based on brochure per-sq.ft rates. Final quotation depends on soil condition, plan sanction requirements, compound wall, and customisations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Material Brands Strip with Official Logos -->
+  <section class="section" id="brands">
+    <div class="container">
+      <div class="section-header center">
+        <div class="eyebrow">Trusted Material Partners</div>
+        <h2 class="section-title">Branded Materials Across Every Stage</h2>
+        <p class="section-lead">
+          Every package specifies verified Indian and global brands directly in the agreement — no compromises, no surprises.
+        </p>
+      </div>
+      <div class="brands-grid" id="brandsGrid"></div>
+    </div>
+  </section>
+
+  <!-- How It Works / Process -->
+  <section class="section section-dark" id="process">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">How We Build</div>
+        <h2 class="section-title">From Plot to Keys in Six Clear Steps</h2>
+        <p class="section-lead">
+          A structured, transparent journey with software visualisation and timely site updates throughout.
+        </p>
+      </div>
+      <div class="process-grid" id="processGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="section" id="faqs">
+    <div class="container">
+      <div class="section-header center">
+        <div class="eyebrow">Common Questions</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section section-dark" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <div class="eyebrow">Let's Build Together</div>
+        <h2 class="section-title">Build Your Dream Home With Us</h2>
+        <p class="section-lead">
+          Speak directly with our Bengaluru engineering team for a free plot assessment, package walkthrough, and custom material estimate.
+        </p>
+
+        <ul class="contact-list" id="contactList"></ul>
+      </div>
+
+      <div class="hero-card">
+        <h2>Request a Callback</h2>
+        <p>Tell us about your plot and we'll get back with design options and pricing.</p>
+        <form id="footerQuoteForm" class="form-grid">
+          <div class="field">
+            <label for="fqName">Full Name *</label>
+            <input id="fqName" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fqPhone">Phone Number *</label>
+              <input id="fqPhone" name="phone" type="tel" placeholder="+91 98XXX XXXXX" required />
+            </div>
+            <div class="field">
+              <label for="fqLocation">Plot Location</label>
+              <input id="fqLocation" name="location" type="text" placeholder="e.g., Yelahanka, Bengaluru" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fqMessage">Project Requirements</label>
+            <textarea id="fqMessage" name="message" rows="3" placeholder="Plot dimensions, number of floors, preferred package..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Send Enquiry via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/ddc-logo-light.png" alt="Dream Doors Constructions" />
+          <p>Your Dreams, Our Execution. Turnkey residential home construction across Bengaluru built on quality, trust, and assurance.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#packages">3D Package Tour</a>
+          <a href="#projects">Our Work</a>
+          <a href="#compare">Compare Packages</a>
+          <a href="#calculator">Cost Calculator</a>
+          <a href="#brands">Brands</a>
+          <a href="#process">How It Works</a>
+          <a href="#faqs">FAQs</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="yearNow"></span> Dream Doors Constructions. All rights reserved.</span>
+        <span>Bengaluru, Karnataka &middot; www.dreamdoorsconstructions.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Full-Screen 360° Panoramic Room Viewer Modal -->
+  <div class="pano-modal" id="panoModal" role="dialog" aria-modal="true" aria-labelledby="panoTitle">
+    <div class="pano-topbar">
+      <div class="pano-room-info">
+        <span class="pano-eyebrow" id="panoEyebrow">360&deg; INTERACTIVE VIEW &middot; STOP 01</span>
+        <h3 class="pano-title" id="panoTitle">The Structural Core</h3>
+      </div>
+
+      <div class="pano-pkg-pills" id="panoPkgPills" aria-label="Switch package tier inside 360 view"></div>
+
+      <button type="button" class="pano-close-btn" id="panoCloseBtn">&times; Exit 360&deg;</button>
+    </div>
+
+    <div class="pano-compass" aria-hidden="true">
+      <span id="panoCompassDir">NORTH</span>
+      <span>&middot;</span>
+      <span class="pano-compass-deg" id="panoCompassDeg">0&deg;</span>
+    </div>
+
+    <div class="pano-canvas-wrap" id="panoCanvasWrap">
+      <canvas id="panoCanvas"></canvas>
+      <div class="pano-drag-hint" id="panoDragHint">&#8596; Drag or swipe to look around 360&deg; &middot; Scroll to zoom</div>
+    </div>
+
+    <div class="pano-dock" role="group" aria-label="360 viewer controls">
+      <button type="button" class="pano-dock-btn" id="panoPrevStop">&larr; Prev Stop</button>
+      <button type="button" class="pano-dock-btn active" id="panoAutoSpin">&#8635; Auto-Spin</button>
+      <button type="button" class="pano-dock-btn" id="panoZoomOut">&minus; Zoom</button>
+      <button type="button" class="pano-dock-btn" id="panoZoomIn">+ Zoom</button>
+      <button type="button" class="pano-dock-btn" id="panoResetBtn">Reset</button>
+      <button type="button" class="pano-dock-btn" id="panoNextStop">Next Stop &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp CTA -->
+  <a class="whatsapp-fab" id="whatsappFab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.15 1.6 5.96L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.85-9.91 9.85Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+    <span>WhatsApp Us</span>
+  </a>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

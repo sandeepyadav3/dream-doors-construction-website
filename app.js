@@ -1,0 +1,1252 @@
+/**
+ * Dream Doors Constructions — Interactive App Logic (v3, Vanilla JS)
+ * ------------------------------------------------------------------
+ * Powers:
+ * 1. 3D Matterport-style Scroll Walkthrough with Package-Tier-Specific Imagery
+ *    (images visibly upgrade across Fundamental -> Superior -> Premium -> Grandeur)
+ * 2. Interactive Full-Screen 360° Panoramic Room Viewer on every STOP
+ *    (seamless mirrored cylindrical wraparound, drag + touch inertia, zoom, compass,
+ *    auto-spin, and live in-viewer package & room switching)
+ * 3. Flexible Package Comparison (Y-Axis default + multi-package picker)
+ * 4. Branded Materials with public logos, Cost Calculator & WhatsApp Handoff
+ */
+
+(function () {
+  "use strict";
+
+  // State
+  let activePackageId = "fundamental";
+  let activeRoomIndex = 0;
+  let autoTourTimer = null;
+
+  // Comparison state
+  let selectedComparePackages = new Set(PACKAGES.map((p) => p.id));
+  let compareOrientation = "rows";
+  let compareSectionFilter = "structure";
+  let compareDiffOnly = false;
+
+  let calcState = {
+    sqft: 2600,
+    floors: "G+2",
+    packageId: "premium",
+  };
+
+  // 360° Panorama Viewer State
+  const pano = {
+    open: false,
+    roomIndex: 0,
+    yaw: 0,         // radians (0..2*PI)
+    pitch: 0,       // -0.22..0.22
+    velYaw: 0,
+    zoom: 1.08,     // 1.0..1.75
+    autoSpin: true,
+    spinDir: 1,     // 1 = right, -1 = left
+    dragging: false,
+    lastX: 0,
+    lastY: 0,
+    rafId: null,
+    seamCanvas: null, // pre-blended 2x mirrored seamless panoramic strip
+    imgCache: new Map(),
+  };
+
+  // Helpers
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  function formatINR(amount) {
+    return "₹" + Math.round(amount).toLocaleString("en-IN");
+  }
+
+  function formatIndianShort(amount) {
+    if (amount >= 10000000) {
+      return "₹" + (amount / 10000000).toFixed(2) + " Cr";
+    }
+    return "₹" + (amount / 100000).toFixed(2) + " Lakhs";
+  }
+
+  function buildWhatsAppUrl(text) {
+    return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  }
+
+  function getPackage(id) {
+    return PACKAGES.find((p) => p.id === id) || PACKAGES[0];
+  }
+
+  function getRoomImageForPackage(room, pkgId) {
+    if (room.imagesByPackage && room.imagesByPackage[pkgId]) {
+      return room.imagesByPackage[pkgId];
+    }
+    return room.image;
+  }
+
+  function getRoomPanoImage(room) {
+    return room.panoImage || room.image;
+  }
+
+  function svgIcon(name) {
+    const icons = {
+      helmet: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6h0"/><path d="M14 6h0a6 6 0 0 1 6 6v3"/></svg>`,
+      blueprint: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,
+      eye: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      shield: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+    };
+    return icons[name] || icons.shield;
+  }
+
+  // 1. Header & Mobile Menu
+  function initHeader() {
+    const header = $("#siteHeader");
+    const menuBtn = $("#mobileMenuBtn");
+    const navLinks = $("#navLinks");
+
+    const onScroll = () => {
+      header.classList.toggle("scrolled", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    if (!SITE_CONFIG.showPlaceholderBadges) {
+      document.body.classList.add("hide-placeholders");
+    }
+
+    $("#yearNow").textContent = new Date().getFullYear();
+    $("#whatsappFab").href = buildWhatsAppUrl(
+      "Hi Dream Doors Constructions, I'd like to discuss building a home in Bengaluru."
+    );
+  }
+
+  // 2. Render Stats & USPs
+  function renderStatsAndUsps() {
+    $("#statsGrid").innerHTML = TRUST_STATS.map(
+      (s) => `
+      <div class="stat-item">
+        <div class="stat-value">${s.value}</div>
+        <div class="stat-label">
+          ${s.label}
+          ${s.isPlaceholder ? '<div style="margin-top:6px;"><span class="placeholder-tag">Placeholder</span></div>' : ""}
+        </div>
+      </div>`
+    ).join("");
+
+    $("#uspGrid").innerHTML = COMPANY_USPS.map(
+      (u) => `
+      <article class="usp-card">
+        <div class="usp-icon">${svgIcon(u.icon)}</div>
+        <h3>${u.title}</h3>
+        <p>${u.description}</p>
+      </article>`
+    ).join("");
+  }
+
+  // ==========================================================================
+  // 3. SIGNATURE: 3D Walkthrough Package Tour with Tier-Specific Visuals
+  // ==========================================================================
+  function renderPackageTourShell() {
+    $("#packageTabs").innerHTML = PACKAGES.map(
+      (pkg) => `
+      <button type="button"
+              class="pkg-tab ${pkg.id === activePackageId ? "active" : ""}"
+              role="tab"
+              aria-selected="${pkg.id === activePackageId}"
+              data-pkg="${pkg.id}">
+        <span>${pkg.name}</span>
+        <span class="pkg-tab-price">${pkg.priceFormatted}/sqft</span>
+      </button>`
+    ).join("");
+
+    $$(".pkg-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePackageId = btn.dataset.pkg;
+        updatePackageSelection(true);
+      });
+    });
+
+    $("#tourRestartBtn").addEventListener("click", () => {
+      stopAutoTour();
+      jumpToRoom(0);
+    });
+
+    // 3D Background image layers
+    $("#tourBgStack").innerHTML = TOUR_SECTIONS.map(
+      (room, idx) => `
+      <div class="tour-bg-layer"
+           data-bg-index="${idx}"
+           data-bg-room="${room.id}"
+           style="transform-origin: ${room.focalOrigin}; opacity: ${idx === 0 ? 1 : 0};">
+        <img src="${getRoomImageForPackage(room, activePackageId)}"
+             alt="${room.name} — ${room.roomTitle}"
+             loading="${idx < 3 ? "eager" : "lazy"}" />
+      </div>`
+    ).join("");
+
+    // Render the 8 scrolling room chapters with per-stop 360° View button
+    $("#tourChapters").innerHTML = TOUR_SECTIONS.map(
+      (room, idx) => `
+      <div class="tour-chapter ${idx === 0 ? "active" : ""}" id="room-${room.id}" data-room-index="${idx}" data-room="${room.id}">
+        <article class="tour-card">
+          <div class="tour-card-top">
+            <span class="tour-card-step">STOP ${room.step} OF 08 &middot; ${room.name.toUpperCase()}</span>
+            <span class="tour-card-pkg-chip" data-card-pkg-chip></span>
+          </div>
+          <div class="tour-card-head-row">
+            <h3>${room.roomTitle}</h3>
+            <button type="button" class="card-360-btn" data-open-360="${idx}" title="Explore ${room.name} in 360°">
+              &#8635; 360&deg; View
+            </button>
+          </div>
+          <p class="tour-card-sub">${room.roomCaption}</p>
+          <ul class="spec-list" data-spec-list="${room.id}"></ul>
+        </article>
+      </div>`
+    ).join("");
+
+    // Wire per-stop 360° View buttons
+    $$("[data-open-360]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openPanoModal(Number(btn.dataset.open360));
+      });
+    });
+
+    $("#tourHud360Btn").addEventListener("click", () => {
+      openPanoModal(activeRoomIndex, 1);
+    });
+
+    $("#hotspotPanLeft").addEventListener("click", () => {
+      openPanoModal(activeRoomIndex, -1);
+    });
+
+    $("#hotspotOpen360").addEventListener("click", () => {
+      openPanoModal(activeRoomIndex, 1);
+    });
+
+    $("#hotspotPanRight").addEventListener("click", () => {
+      openPanoModal(activeRoomIndex, 1);
+    });
+
+    // Interactive SVG Mini-Floorplan clicks
+    $$(".fp-room").forEach((rect) => {
+      rect.addEventListener("click", () => {
+        stopAutoTour();
+        const idx = TOUR_SECTIONS.findIndex((r) => r.id === rect.dataset.fpRoom);
+        if (idx >= 0) jumpToRoom(idx);
+      });
+    });
+
+    $("#tourHotspotPuck").addEventListener("click", () => {
+      stopAutoTour();
+      const nextIdx = (activeRoomIndex + 1) % TOUR_SECTIONS.length;
+      jumpToRoom(nextIdx);
+    });
+
+    $("#tourPrevBtn").addEventListener("click", () => {
+      stopAutoTour();
+      jumpToRoom(Math.max(0, activeRoomIndex - 1));
+    });
+
+    $("#tourNextBtn").addEventListener("click", () => {
+      stopAutoTour();
+      jumpToRoom((activeRoomIndex + 1) % TOUR_SECTIONS.length);
+    });
+
+    $("#tourAutoBtn").addEventListener("click", () => {
+      if (autoTourTimer) stopAutoTour();
+      else startAutoTour();
+    });
+
+    updatePackageSelection(false);
+    updateRoomHUD(0);
+    init3DWalkthroughEngine();
+  }
+
+  function jumpToRoom(idx) {
+    const room = TOUR_SECTIONS[idx];
+    if (!room) return;
+    const target = document.getElementById(`room-${room.id}`);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function startAutoTour() {
+    const btn = $("#tourAutoBtn");
+    btn.innerHTML = "&#10074;&#10074; Pause Tour";
+    const nextIdx = (activeRoomIndex + 1) % TOUR_SECTIONS.length;
+    jumpToRoom(nextIdx);
+
+    autoTourTimer = setInterval(() => {
+      if (activeRoomIndex >= TOUR_SECTIONS.length - 1) {
+        stopAutoTour();
+        return;
+      }
+      jumpToRoom(activeRoomIndex + 1);
+    }, 3800);
+  }
+
+  function stopAutoTour() {
+    if (autoTourTimer) {
+      clearInterval(autoTourTimer);
+      autoTourTimer = null;
+      $("#tourAutoBtn").innerHTML = "&#9654; Auto-Tour";
+    }
+  }
+
+  function updatePackageSelection(animateTransition) {
+    const pkg = getPackage(activePackageId);
+
+    $$(".pkg-tab").forEach((btn) => {
+      const isActive = btn.dataset.pkg === pkg.id;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+
+    // Update Tier Visual Badge
+    $("#tierVisualText").textContent = `${pkg.name} Tier Visuals (${pkg.priceFormatted}/sqft)`;
+
+    // Show "Start Over" button whenever user is past Stop 01
+    $("#tourRestartBtn").classList.toggle("visible", activeRoomIndex > 0);
+
+    // Swap room background images smoothly to match package tier grandeur
+    TOUR_SECTIONS.forEach((room, idx) => {
+      const layerImg = $(`.tour-bg-layer[data-bg-index="${idx}"] img`);
+      const nextSrc = getRoomImageForPackage(room, pkg.id);
+      if (layerImg && layerImg.getAttribute("src") !== nextSrc) {
+        if (animateTransition) {
+          layerImg.classList.add("swapping");
+          setTimeout(() => {
+            layerImg.setAttribute("src", nextSrc);
+            layerImg.onload = () => layerImg.classList.remove("swapping");
+            setTimeout(() => layerImg.classList.remove("swapping"), 280);
+          }, 140);
+        } else {
+          layerImg.setAttribute("src", nextSrc);
+        }
+      }
+    });
+
+    // Update Brochure 5-column summary
+    $("#pkgSummaryTagline").textContent = pkg.tagline;
+    $("#pkgSummaryGrid").innerHTML = `
+      <div class="pkg-summary-cell">
+        <div class="pkg-summary-label">Price</div>
+        <div class="pkg-summary-val">${pkg.priceFormatted}/- per Sqft</div>
+      </div>
+      <div class="pkg-summary-cell">
+        <div class="pkg-summary-label">Structure</div>
+        <div class="pkg-summary-val">${pkg.highlights.structure}</div>
+      </div>
+      <div class="pkg-summary-cell">
+        <div class="pkg-summary-label">Floor to Floor</div>
+        <div class="pkg-summary-val">${pkg.highlights.floorHeight}</div>
+      </div>
+      <div class="pkg-summary-cell">
+        <div class="pkg-summary-label">Paint</div>
+        <div class="pkg-summary-val">${pkg.highlights.paint}</div>
+      </div>
+      <div class="pkg-summary-cell">
+        <div class="pkg-summary-label">Flooring</div>
+        <div class="pkg-summary-val">${pkg.highlights.flooring}</div>
+      </div>
+    `;
+
+    // Update specs inside every room card
+    TOUR_SECTIONS.forEach((room) => {
+      const listEl = $(`[data-spec-list="${room.id}"]`);
+      const items = pkg.sections[room.id] || [];
+      listEl.innerHTML = items
+        .map(
+          (item) => `
+          <li class="spec-item">
+            <span class="spec-label">${item.label}</span>
+            <span class="spec-val">${item.value}</span>
+          </li>`
+        )
+        .join("");
+    });
+
+    $$("[data-card-pkg-chip]").forEach((chip) => {
+      chip.textContent = `${pkg.name} · ${pkg.priceFormatted}/sqft`;
+    });
+
+    if (animateTransition) {
+      $$(".tour-card").forEach((card) => {
+        card.classList.remove("pulse");
+        void card.offsetWidth;
+        card.classList.add("pulse");
+      });
+    }
+  }
+
+  function updateRoomHUD(idx) {
+    activeRoomIndex = idx;
+    const room = TOUR_SECTIONS[idx] || TOUR_SECTIONS[0];
+
+    $$(".tour-chapter").forEach((ch, i) => {
+      ch.classList.toggle("active", i === idx);
+    });
+
+    $("#hudStep").textContent = `ROOM ${room.step} OF 08`;
+    $("#hudTitle").textContent = room.roomTitle;
+    $("#hudDesc").textContent = room.roomCaption;
+    $("#activeRoomLabel").textContent = `${room.step} / 08 · ${room.name}`;
+    $("#tourRestartBtn").classList.toggle("visible", idx > 0);
+
+    const cluster = $("#tourHotspotCluster");
+    cluster.style.left = `${room.hotspotPos.x}%`;
+    cluster.style.top = `${room.hotspotPos.y}%`;
+    $("#puckLabel").innerHTML = `${room.nextLabel} &rarr;`;
+
+    $$(".fp-room").forEach((el) => {
+      el.classList.toggle("active", el.dataset.fpRoom === room.id);
+    });
+    const marker = $("#fpCameraMarker");
+    if (marker && room.floorplanPos) {
+      marker.setAttribute(
+        "transform",
+        `translate(${room.floorplanPos.x}, ${room.floorplanPos.y}) rotate(${room.floorplanPos.angle})`
+      );
+    }
+  }
+
+  function init3DWalkthroughEngine() {
+    const chapters = $$(".tour-chapter");
+    const bgLayers = $$(".tour-bg-layer");
+    const rig = $("#tour3dRig");
+    const stickyBg = $("#tourStickyBg");
+
+    let ticking = false;
+
+    function updateCameraFromScroll() {
+      ticking = false;
+      const vh = window.innerHeight || 800;
+      const focusY = vh * 0.48;
+
+      const centers = chapters.map((ch) => {
+        const rect = ch.getBoundingClientRect();
+        return rect.top + rect.height * 0.5;
+      });
+
+      let currentIdx = 0;
+      let progress = 0;
+
+      if (focusY <= centers[0]) {
+        currentIdx = 0;
+        progress = 0;
+      } else if (focusY >= centers[centers.length - 1]) {
+        currentIdx = centers.length - 1;
+        progress = 0;
+      } else {
+        for (let i = 0; i < centers.length - 1; i++) {
+          if (focusY >= centers[i] && focusY <= centers[i + 1]) {
+            currentIdx = i;
+            const span = Math.max(1, centers[i + 1] - centers[i]);
+            progress = Math.max(0, Math.min(1, (focusY - centers[i]) / span));
+            break;
+          }
+        }
+      }
+
+      const hudIdx = progress > 0.52 ? Math.min(TOUR_SECTIONS.length - 1, currentIdx + 1) : currentIdx;
+      if (hudIdx !== activeRoomIndex) {
+        updateRoomHUD(hudIdx);
+      }
+
+      const blend = Math.max(0, Math.min(1, (progress - 0.32) / 0.56));
+      const easedBlend = blend * blend * (3 - 2 * blend);
+
+      bgLayers.forEach((layer, i) => {
+        if (i === currentIdx) {
+          const scale = 1.0 + progress * 0.24;
+          const opacity = 1 - easedBlend;
+          const blur = easedBlend > 0.05 ? (easedBlend * 3.2).toFixed(2) : 0;
+          layer.style.opacity = opacity.toFixed(3);
+          layer.style.transform = `scale(${scale.toFixed(4)})`;
+          layer.style.filter = blur > 0 ? `blur(${blur}px)` : "none";
+          layer.style.zIndex = "2";
+        } else if (i === currentIdx + 1 && blend > 0) {
+          const scale = 0.93 + easedBlend * 0.07;
+          const blur = ((1 - easedBlend) * 2.2).toFixed(2);
+          layer.style.opacity = easedBlend.toFixed(3);
+          layer.style.transform = `scale(${scale.toFixed(4)})`;
+          layer.style.filter = blur > 0.15 ? `blur(${blur}px)` : "none";
+          layer.style.zIndex = "3";
+        } else {
+          layer.style.opacity = "0";
+          layer.style.transform = "scale(0.95)";
+          layer.style.filter = "none";
+          layer.style.zIndex = "1";
+        }
+      });
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateCameraFromScroll);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", () => requestAnimationFrame(updateCameraFromScroll));
+    updateCameraFromScroll();
+
+    if (window.matchMedia("(pointer: fine)").matches) {
+      stickyBg.addEventListener("mousemove", (e) => {
+        const rect = stickyBg.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotY = (-nx * 3.2).toFixed(2);
+        const rotX = (ny * 2.2).toFixed(2);
+        const tx = (-nx * 14).toFixed(1);
+        const ty = (-ny * 10).toFixed(1);
+        rig.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      });
+      stickyBg.addEventListener("mouseleave", () => {
+        rig.style.transform = "translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)";
+      });
+    }
+
+    window.addEventListener("wheel", stopAutoTour, { passive: true });
+    window.addEventListener("touchstart", stopAutoTour, { passive: true });
+  }
+
+  // ==========================================================================
+  // 4. NEW: Interactive 360° Panoramic Room Viewer (HTML5 Canvas)
+  // ==========================================================================
+  function initPanoModal() {
+    const modal = $("#panoModal");
+    const wrap = $("#panoCanvasWrap");
+    const hint = $("#panoDragHint");
+
+    $("#panoCloseBtn").addEventListener("click", closePanoModal);
+
+    $("#panoPrevStop").addEventListener("click", () => {
+      pano.roomIndex = (pano.roomIndex - 1 + TOUR_SECTIONS.length) % TOUR_SECTIONS.length;
+      loadPanoRoom();
+    });
+
+    $("#panoNextStop").addEventListener("click", () => {
+      pano.roomIndex = (pano.roomIndex + 1) % TOUR_SECTIONS.length;
+      loadPanoRoom();
+    });
+
+    $("#panoAutoSpin").addEventListener("click", (e) => {
+      pano.autoSpin = !pano.autoSpin;
+      e.currentTarget.classList.toggle("active", pano.autoSpin);
+    });
+
+    $("#panoZoomIn").addEventListener("click", () => {
+      pano.zoom = Math.min(1.8, pano.zoom + 0.16);
+    });
+
+    $("#panoZoomOut").addEventListener("click", () => {
+      pano.zoom = Math.max(1.0, pano.zoom - 0.16);
+    });
+
+    $("#panoResetBtn").addEventListener("click", () => {
+      pano.yaw = 0;
+      pano.pitch = 0;
+      pano.zoom = 1.08;
+      pano.velYaw = 0;
+    });
+
+    // Mouse Drag
+    wrap.addEventListener("mousedown", (e) => {
+      pano.dragging = true;
+      pano.autoSpin = false;
+      $("#panoAutoSpin").classList.remove("active");
+      pano.lastX = e.clientX;
+      pano.lastY = e.clientY;
+      pano.velYaw = 0;
+      wrap.classList.add("dragging");
+      hint.classList.add("hidden");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!pano.open || !pano.dragging) return;
+      const dx = e.clientX - pano.lastX;
+      const dy = e.clientY - pano.lastY;
+      pano.lastX = e.clientX;
+      pano.lastY = e.clientY;
+      pano.yaw -= dx * 0.0038;
+      pano.velYaw = -dx * 0.0032;
+      pano.pitch = Math.max(-0.22, Math.min(0.22, pano.pitch - dy * 0.0018));
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!pano.dragging) return;
+      pano.dragging = false;
+      wrap.classList.remove("dragging");
+    });
+
+    // Touch Drag
+    wrap.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      pano.dragging = true;
+      pano.autoSpin = false;
+      $("#panoAutoSpin").classList.remove("active");
+      pano.lastX = e.touches[0].clientX;
+      pano.lastY = e.touches[0].clientY;
+      pano.velYaw = 0;
+      hint.classList.add("hidden");
+    }, { passive: true });
+
+    wrap.addEventListener("touchmove", (e) => {
+      if (!pano.open || !pano.dragging || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - pano.lastX;
+      const dy = e.touches[0].clientY - pano.lastY;
+      pano.lastX = e.touches[0].clientX;
+      pano.lastY = e.touches[0].clientY;
+      pano.yaw -= dx * 0.0046;
+      pano.velYaw = -dx * 0.0038;
+      pano.pitch = Math.max(-0.22, Math.min(0.22, pano.pitch - dy * 0.002));
+    }, { passive: true });
+
+    wrap.addEventListener("touchend", () => {
+      pano.dragging = false;
+    });
+
+    // Wheel Zoom
+    wrap.addEventListener("wheel", (e) => {
+      if (!pano.open) return;
+      e.preventDefault();
+      pano.zoom = Math.max(1.0, Math.min(1.8, pano.zoom - e.deltaY * 0.0008));
+    }, { passive: false });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (!pano.open) return;
+      if (e.key === "Escape") closePanoModal();
+      if (e.key === "ArrowLeft") { pano.autoSpin = false; pano.velYaw = -0.025; }
+      if (e.key === "ArrowRight") { pano.autoSpin = false; pano.velYaw = 0.025; }
+    });
+
+    window.addEventListener("resize", () => {
+      if (pano.open) resizePanoCanvas();
+    });
+  }
+
+  function renderPanoPackagePills() {
+    const wrap = $("#panoPkgPills");
+    wrap.innerHTML = PACKAGES.map(
+      (p) => `
+      <button type="button" class="pano-pkg-btn ${p.id === activePackageId ? "active" : ""}" data-pano-pkg="${p.id}">
+        ${p.name}
+      </button>`
+    ).join("");
+
+    wrap.querySelectorAll(".pano-pkg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePackageId = btn.dataset.panoPkg;
+        updatePackageSelection(false);
+        renderPanoPackagePills();
+        loadPanoRoom();
+      });
+    });
+  }
+
+  function openPanoModal(roomIdx, initialDir = 1) {
+    stopAutoTour();
+    pano.roomIndex = roomIdx;
+    pano.open = true;
+    pano.yaw = Math.PI * 0.25; // Start facing the main focal wall
+    pano.pitch = 0;
+    pano.spinDir = initialDir < 0 ? -1 : 1;
+    pano.velYaw = initialDir < 0 ? -0.018 : (initialDir > 0 ? 0.014 : 0);
+    pano.zoom = 1.06;
+    pano.autoSpin = true;
+
+    $("#panoAutoSpin").classList.add("active");
+    $("#panoDragHint").classList.remove("hidden");
+    $("#panoModal").classList.add("open");
+    document.body.classList.add("modal-open");
+
+    renderPanoPackagePills();
+    resizePanoCanvas();
+    loadPanoRoom();
+    startPanoRenderLoop();
+  }
+
+  function closePanoModal() {
+    pano.open = false;
+    $("#panoModal").classList.remove("open");
+    document.body.classList.remove("modal-open");
+    if (pano.rafId) {
+      cancelAnimationFrame(pano.rafId);
+      pano.rafId = null;
+    }
+  }
+
+  function resizePanoCanvas() {
+    const canvas = $("#panoCanvas");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+  }
+
+  // Builds a true non-mirrored 360° cylindrical strip from our 4:1 full-room panorama
+  // with a subtle 3.5% alpha cross-fade only at the wrap seam (zero mirroring!)
+  function buildCylindricalStrip(img) {
+    const w = img.naturalWidth;
+    const h = img.naturalHeight;
+    const blendW = Math.max(24, Math.floor(w * 0.035));
+    const outW = w - blendW;
+
+    const c = document.createElement("canvas");
+    c.width = outW;
+    c.height = h;
+    const ctx = c.getContext("2d");
+
+    // Draw the full non-mirrored panorama
+    ctx.drawImage(img, 0, 0, outW, h, 0, 0, outW, h);
+
+    // Softly feather the last blendW pixels over the leftmost blendW pixels so 360° wraps smoothly
+    const temp = document.createElement("canvas");
+    temp.width = blendW;
+    temp.height = h;
+    const tctx = temp.getContext("2d");
+    tctx.drawImage(img, outW, 0, blendW, h, 0, 0, blendW, h);
+    tctx.globalCompositeOperation = "destination-in";
+    const grad = tctx.createLinearGradient(0, 0, blendW, 0);
+    grad.addColorStop(0, "rgba(0,0,0,1)");
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    tctx.fillStyle = grad;
+    tctx.fillRect(0, 0, blendW, h);
+
+    ctx.drawImage(temp, 0, 0);
+    return c;
+  }
+
+  function loadPanoRoom() {
+    const room = TOUR_SECTIONS[pano.roomIndex] || TOUR_SECTIONS[0];
+    const pkg = getPackage(activePackageId);
+    const src = getRoomPanoImage(room);
+
+    $("#panoEyebrow").textContent = `360° FULL-ROOM PANORAMA · STOP ${room.step} OF 08 · ${pkg.name.toUpperCase()} (${pkg.priceFormatted}/SQFT)`;
+    $("#panoTitle").textContent = `${room.name} — ${room.roomTitle}`;
+
+    if (pano.imgCache.has(src)) {
+      pano.seamCanvas = pano.imgCache.get(src);
+      return;
+    }
+
+    const img = new Image();
+    img.onload = () => {
+      const strip = buildCylindricalStrip(img);
+      pano.imgCache.set(src, strip);
+      if (pano.open) {
+        pano.seamCanvas = strip;
+      }
+    };
+    img.src = src;
+  }
+
+  function startPanoRenderLoop() {
+    const canvas = $("#panoCanvas");
+    const ctx = canvas.getContext("2d");
+    const dirs = ["NORTH", "NORTH-EAST", "EAST", "SOUTH-EAST", "SOUTH", "SOUTH-WEST", "WEST", "NORTH-WEST"];
+
+    function frame() {
+      if (!pano.open) return;
+
+      if (pano.autoSpin && !pano.dragging) {
+        pano.yaw += 0.0014 * pano.spinDir + pano.velYaw;
+        pano.velYaw *= 0.90;
+        if (Math.abs(pano.velYaw) < 0.0001) pano.velYaw = 0;
+      } else if (!pano.dragging) {
+        pano.yaw += pano.velYaw;
+        pano.velYaw *= 0.93;
+        if (Math.abs(pano.velYaw) < 0.0001) pano.velYaw = 0;
+      }
+
+      // Normalize yaw to [0, 2*PI)
+      const twoPi = Math.PI * 2;
+      pano.yaw = ((pano.yaw % twoPi) + twoPi) % twoPi;
+
+      // Update compass HUD
+      const deg = Math.round((pano.yaw / twoPi) * 360) % 360;
+      $("#panoCompassDeg").textContent = `${deg}°`;
+      $("#panoCompassDir").textContent = dirs[Math.round(deg / 45) % 8];
+
+      // Render cylindrical slice onto canvas
+      if (pano.seamCanvas) {
+        const cw = canvas.width;
+        const ch = canvas.height;
+        const sw = pano.seamCanvas.width;
+        const sh = pano.seamCanvas.height;
+
+        // Maintain comfortable vertical framing with zoom & pitch
+        const drawH = ch * pano.zoom;
+        const scale = drawH / sh;
+        const drawW = sw * scale;
+
+        const offsetY = (ch - drawH) * 0.5 + pano.pitch * ch * 0.65;
+        const clampedY = Math.min(0, Math.max(ch - drawH, offsetY));
+        const offsetX = -((pano.yaw / twoPi) * drawW);
+
+        ctx.clearRect(0, 0, cw, ch);
+        // Tile horizontally across the viewport for infinite seamless 360° wrap
+        let x = offsetX;
+        while (x > 0) x -= drawW;
+        while (x < cw) {
+          ctx.drawImage(pano.seamCanvas, x, clampedY, drawW, drawH);
+          x += drawW;
+        }
+      }
+
+      pano.rafId = requestAnimationFrame(frame);
+    }
+
+    if (pano.rafId) cancelAnimationFrame(pano.rafId);
+    pano.rafId = requestAnimationFrame(frame);
+  }
+
+  // ==========================================================================
+  // 5. Flexible Package Comparison (Y-Axis Default + Multi-Picker)
+  // ==========================================================================
+  function initComparison() {
+    renderPackagePickerPills();
+    renderSectionFilterPills();
+
+    $$(".orient-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        compareOrientation = btn.dataset.orient;
+        $$(".orient-btn").forEach((b) =>
+          b.classList.toggle("active", b.dataset.orient === compareOrientation)
+        );
+        renderComparisonTable();
+      });
+    });
+
+    $("#diffOnlyToggle").addEventListener("change", (e) => {
+      compareDiffOnly = e.target.checked;
+      renderComparisonTable();
+    });
+
+    renderComparisonTable();
+  }
+
+  function renderPackagePickerPills() {
+    const wrap = $("#pkgPickerPills");
+    const allSelected = selectedComparePackages.size === PACKAGES.length;
+
+    wrap.innerHTML =
+      PACKAGES.map((p) => {
+        const isSel = selectedComparePackages.has(p.id);
+        return `
+        <button type="button" class="pkg-pick-chip ${isSel ? "selected" : ""}" data-pick-pkg="${p.id}" aria-pressed="${isSel}">
+          <span class="pick-check">${isSel ? "✓" : ""}</span>
+          <span>${p.name}</span>
+          <span style="opacity:0.72; font-weight:500;">${p.priceFormatted}</span>
+        </button>`;
+      }).join("") +
+      (!allSelected
+        ? `<button type="button" class="pkg-pick-reset" id="pkgPickAllBtn">Select All 4</button>`
+        : "");
+
+    wrap.querySelectorAll(".pkg-pick-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.pickPkg;
+        if (selectedComparePackages.has(id)) {
+          if (selectedComparePackages.size > 1) {
+            selectedComparePackages.delete(id);
+          }
+        } else {
+          selectedComparePackages.add(id);
+        }
+        renderPackagePickerPills();
+        renderComparisonTable();
+      });
+    });
+
+    const resetBtn = $("#pkgPickAllBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        selectedComparePackages = new Set(PACKAGES.map((p) => p.id));
+        renderPackagePickerPills();
+        renderComparisonTable();
+      });
+    }
+  }
+
+  function renderSectionFilterPills() {
+    const pillsEl = $("#compareFilterPills");
+    const filters = [...TOUR_SECTIONS, { id: "all", name: "All Sections" }];
+
+    pillsEl.innerHTML = filters
+      .map(
+        (f) => `
+      <button type="button" class="filter-pill ${f.id === compareSectionFilter ? "active" : ""}" data-filter="${f.id}">
+        ${f.name}
+      </button>`
+      )
+      .join("");
+
+    pillsEl.querySelectorAll(".filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        compareSectionFilter = btn.dataset.filter;
+        pillsEl.querySelectorAll(".filter-pill").forEach((b) =>
+          b.classList.toggle("active", b.dataset.filter === compareSectionFilter)
+        );
+        renderComparisonTable();
+      });
+    });
+  }
+
+  function renderComparisonTable() {
+    const activePackages = PACKAGES.filter((p) => selectedComparePackages.has(p.id));
+    const sectionsToRender =
+      compareSectionFilter === "all"
+        ? TOUR_SECTIONS
+        : TOUR_SECTIONS.filter((s) => s.id === compareSectionFilter);
+
+    const table = $("#compareTable");
+
+    if (compareOrientation === "rows") {
+      const columns = [];
+      sectionsToRender.forEach((sec) => {
+        const baseItems = PACKAGES[0].sections[sec.id] || [];
+        baseItems.forEach((item, idx) => {
+          const vals = activePackages.map((p) =>
+            p.sections[sec.id][idx] ? p.sections[sec.id][idx].value : "—"
+          );
+          const allSame =
+            activePackages.length > 1 &&
+            vals.every((v) => v.toLowerCase() === vals[0].toLowerCase());
+          if (compareDiffOnly && allSame) return;
+
+          columns.push({
+            sectionName: sec.name,
+            sectionId: sec.id,
+            itemIdx: idx,
+            label: item.label,
+          });
+        });
+      });
+
+      if (columns.length === 0) {
+        table.innerHTML = `<tbody><tr><td class="compare-empty-msg">All specifications in this category are identical across your selected packages. Uncheck <strong>Show differences only</strong> to view them.</td></tr></tbody>`;
+        return;
+      }
+
+      const thead = `
+        <thead>
+          <tr>
+            <th class="compare-pkg-sticky">Package (${activePackages.length})</th>
+            ${columns
+              .map(
+                (col) => `
+              <th>
+                ${compareSectionFilter === "all" ? `<span class="compare-th-sub">${col.sectionName}</span>` : ""}
+                ${col.label}
+              </th>`
+              )
+              .join("")}
+          </tr>
+        </thead>`;
+
+      const tbody = `
+        <tbody>
+          ${activePackages
+            .map(
+              (pkg) => `
+            <tr>
+              <td class="compare-pkg-sticky">
+                <span class="pkg-row-title">${pkg.name}</span>
+                <span class="pkg-row-price">${pkg.priceFormatted} / sq.ft</span>
+                <span class="pkg-row-badge">${pkg.badge}</span>
+              </td>
+              ${columns
+                .map((col) => {
+                  const spec = pkg.sections[col.sectionId][col.itemIdx];
+                  return `<td>${spec ? spec.value : "—"}</td>`;
+                })
+                .join("")}
+            </tr>`
+            )
+            .join("")}
+        </tbody>`;
+
+      table.innerHTML = thead + tbody;
+    } else {
+      const thead = `
+        <thead>
+          <tr>
+            <th>Specification</th>
+            ${activePackages
+              .map(
+                (p) => `
+              <th class="${p.id === "premium" ? "col-popular" : ""}">
+                ${p.name}
+                <span class="compare-th-price">${p.priceFormatted}/sqft</span>
+              </th>`
+              )
+              .join("")}
+          </tr>
+        </thead>`;
+
+      let tbodyRows = "";
+      sectionsToRender.forEach((sec) => {
+        const baseItems = PACKAGES[0].sections[sec.id] || [];
+        const matchingRows = [];
+
+        baseItems.forEach((item, idx) => {
+          const vals = activePackages.map((p) =>
+            p.sections[sec.id][idx] ? p.sections[sec.id][idx].value : "—"
+          );
+          const allSame =
+            activePackages.length > 1 &&
+            vals.every((v) => v.toLowerCase() === vals[0].toLowerCase());
+          if (compareDiffOnly && allSame) return;
+
+          matchingRows.push(`
+            <tr>
+              <td class="compare-spec-name">${item.label}</td>
+              ${vals.map((v) => `<td>${v}</td>`).join("")}
+            </tr>`);
+        });
+
+        if (matchingRows.length > 0) {
+          tbodyRows += `
+            <tr class="compare-section-row">
+              <td colspan="${activePackages.length + 1}" class="compare-section-cell">${sec.step} &middot; ${sec.name}</td>
+            </tr>
+            ${matchingRows.join("")}`;
+        }
+      });
+
+      if (!tbodyRows) {
+        table.innerHTML = `<tbody><tr><td class="compare-empty-msg">All specifications in this category are identical across your selected packages.</td></tr></tbody>`;
+        return;
+      }
+
+      table.innerHTML = `${thead}<tbody>${tbodyRows}</tbody>`;
+    }
+  }
+
+  // 6. Construction Cost Calculator
+  function initCalculator() {
+    const pkgWrap = $("#calcPkgCards");
+    pkgWrap.innerHTML = PACKAGES.map(
+      (p) => `
+      <button type="button" class="calc-pkg-option ${p.id === calcState.packageId ? "active" : ""}" data-calc-pkg="${p.id}">
+        <div class="calc-pkg-name">${p.name}</div>
+        <div class="calc-pkg-rate">${p.priceFormatted} / sq.ft</div>
+      </button>`
+    ).join("");
+
+    const rangeEl = $("#calcSqftRange");
+    const inputEl = $("#calcSqftInput");
+    const floorsEl = $("#calcFloors");
+
+    const syncSqft = (val) => {
+      const clamped = Math.max(500, Math.min(20000, Number(val) || 1000));
+      calcState.sqft = clamped;
+      rangeEl.value = Math.min(8000, Math.max(800, clamped));
+      inputEl.value = clamped;
+      $$(".preset-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.sqft) === clamped));
+      updateCalculatorUI();
+    };
+
+    rangeEl.addEventListener("input", (e) => syncSqft(e.target.value));
+    inputEl.addEventListener("input", (e) => syncSqft(e.target.value));
+    floorsEl.addEventListener("change", (e) => {
+      calcState.floors = e.target.value;
+      updateCalculatorUI();
+    });
+
+    $$(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => syncSqft(btn.dataset.sqft));
+    });
+
+    $$(".calc-pkg-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        calcState.packageId = btn.dataset.calcPkg;
+        $$(".calc-pkg-option").forEach((b) =>
+          b.classList.toggle("active", b.dataset.calcPkg === calcState.packageId)
+        );
+        updateCalculatorUI();
+      });
+    });
+
+    $("#calcWhatsAppBtn").addEventListener("click", () => {
+      const pkg = getPackage(calcState.packageId);
+      const total = calcState.sqft * pkg.price;
+      const msg = `Hi Dream Doors Constructions, I used your Cost Calculator:\n• Built-up Area: ${calcState.sqft.toLocaleString("en-IN")} sq.ft (${calcState.floors})\n• Package: ${pkg.name} (${pkg.priceFormatted}/sq.ft)\n• Estimated Cost: ${formatINR(total)}\n\nI'd love to discuss my Bengaluru project!`;
+      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+    });
+
+    updateCalculatorUI();
+  }
+
+  function updateCalculatorUI() {
+    const pkg = getPackage(calcState.packageId);
+    const total = calcState.sqft * pkg.price;
+    const sumpItem = pkg.sections.miscellaneous.find((m) => m.label.toLowerCase().includes("sump"));
+
+    $("#calcSqftDisplay").textContent = `${calcState.sqft.toLocaleString("en-IN")} sq.ft`;
+    $("#calcTotalShort").textContent = formatIndianShort(total);
+    $("#calcTotalExact").textContent = `Exact Estimate: ${formatINR(total)}`;
+    $("#calcResPkg").textContent = pkg.name;
+    $("#calcResRate").textContent = `${pkg.priceFormatted} / sq.ft`;
+    $("#calcResArea").textContent = `${calcState.sqft.toLocaleString("en-IN")} sq.ft (${calcState.floors})`;
+    $("#calcResHeight").textContent = pkg.highlights.floorHeight;
+    $("#calcResSump").textContent = sumpItem ? sumpItem.value.split(",")[0] : "Customisable";
+  }
+
+  // 7. Brands, Process, Portfolio, Testimonials, FAQs, Contact
+  function renderSupportingSections() {
+    $("#brandsGrid").innerHTML = MATERIAL_BRANDS.map(
+      (b) => `
+      <div class="brand-tile">
+        <div class="brand-logo-box">
+          <img src="${b.logoUrl}"
+               alt="${b.name} logo"
+               loading="lazy"
+               referrerpolicy="no-referrer"
+               onerror="this.onerror=null; this.src='${b.fallbackLogo}';" />
+        </div>
+        <div class="brand-tile-meta">
+          <div class="brand-tile-name">${b.name}</div>
+          <div class="brand-tile-cat">${b.category}</div>
+        </div>
+      </div>`
+    ).join("");
+
+    $("#processGrid").innerHTML = PROCESS_STEPS.map(
+      (p) => `
+      <article class="process-card">
+        <div class="process-step">${p.step}</div>
+        <h3>${p.title}</h3>
+        <p>${p.description}</p>
+      </article>`
+    ).join("");
+
+    $("#portfolioGrid").innerHTML = PORTFOLIO_PROJECTS.map(
+      (proj) => `
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="${proj.image}" alt="${proj.title}" loading="lazy" />
+          <span class="project-pkg-badge">${proj.packageUsed}</span>
+        </div>
+        <div class="project-body">
+          <h3>${proj.title}</h3>
+          <div class="project-meta">
+            <span>${proj.location}</span>
+            <span>&middot;</span>
+            <span>${proj.plot}</span>
+            <span>&middot;</span>
+            <span>${proj.area}</span>
+          </div>
+        </div>
+      </article>`
+    ).join("");
+
+    $("#testimonialsGrid").innerHTML = TESTIMONIALS.map(
+      (t) => `
+      <article class="testimonial-card">
+        <p class="testimonial-quote">“${t.quote}”</p>
+        <div>
+          <div class="testimonial-author">${t.author}</div>
+          <div class="testimonial-meta">${t.meta}</div>
+        </div>
+      </article>`
+    ).join("");
+
+    $("#faqList").innerHTML = FAQS.map(
+      (item, idx) => `
+      <div class="faq-item ${idx === 0 ? "open" : ""}">
+        <button type="button" class="faq-btn" aria-expanded="${idx === 0}">
+          <span>${item.q}</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" style="${idx === 0 ? "max-height: 300px;" : ""}">
+          <div class="faq-answer-inner">${item.a}</div>
+        </div>
+      </div>`
+    ).join("");
+
+    $$(".faq-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const parent = btn.closest(".faq-item");
+        const answer = parent.querySelector(".faq-answer");
+        const isOpen = parent.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        answer.style.maxHeight = isOpen ? answer.scrollHeight + "px" : "0px";
+      });
+    });
+
+    $("#contactList").innerHTML = `
+      <li>
+        <span class="contact-badge">☎</span>
+        <div>
+          <strong>Phone &amp; WhatsApp</strong><br />
+          <a href="tel:${SITE_CONFIG.phoneHref}">${SITE_CONFIG.phoneDisplay}</a>
+        </div>
+      </li>
+      <li>
+        <span class="contact-badge">✉</span>
+        <div>
+          <strong>Email</strong><br />
+          <a href="mailto:${SITE_CONFIG.email}">${SITE_CONFIG.email}</a>
+        </div>
+      </li>
+      <li>
+        <span class="contact-badge">⌂</span>
+        <div>
+          <strong>Bengaluru Office</strong> <span class="placeholder-tag">Placeholder</span><br />
+          <span>${SITE_CONFIG.officeAddress}</span>
+        </div>
+      </li>
+      <li>
+        <span class="contact-badge">◷</span>
+        <div>
+          <strong>Working Hours</strong> <span class="placeholder-tag">Placeholder</span><br />
+          <span>${SITE_CONFIG.officeHours}</span>
+        </div>
+      </li>
+    `;
+  }
+
+  // 8. Forms → Direct WhatsApp Enquiry
+  function initForms() {
+    $("#heroQuoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const msg = `Hi Dream Doors Constructions, I'd like a free construction consultation:\n• Name: ${fd.get("name")}\n• Phone: ${fd.get("phone")}\n• Plot Location: ${fd.get("location") || "Bengaluru"}\n• Plot Size: ${fd.get("plotSize")}\n• Interested Package: ${fd.get("pkg")}`;
+      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+    });
+
+    $("#footerQuoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const msg = `Hi Dream Doors Constructions, I'd like to request a callback:\n• Name: ${fd.get("name")}\n• Phone: ${fd.get("phone")}\n• Plot Location: ${fd.get("location") || "Bengaluru"}\n• Requirements: ${fd.get("message") || "Turnkey home construction"}`;
+      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+    });
+  }
+
+  // Boot
+  document.addEventListener("DOMContentLoaded", () => {
+    initHeader();
+    renderStatsAndUsps();
+    renderPackageTourShell();
+    initPanoModal();
+    initComparison();
+    initCalculator();
+    renderSupportingSections();
+    initForms();
+  });
+})();
