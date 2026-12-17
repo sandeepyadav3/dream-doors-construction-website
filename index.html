@@ -291,37 +291,22 @@
     </div>
   </section>
 
-  <!-- Side-by-Side Comparison (Y-Axis Packages + Custom Picker) -->
+  <!-- Side-by-Side Comparison (X-Axis Packages + Collapsible Category Panels) -->
   <section class="section" id="compare">
     <div class="container">
       <div class="section-header">
         <div class="eyebrow">Custom Specification Matrix</div>
         <h2 class="section-title">Compare Any Packages Side by Side</h2>
         <p class="section-lead">
-          Pick just the packages you want (e.g., Fundamental vs. Premium), switch between section tabs with packages cleanly aligned on the Y-axis, or flip the table orientation anytime.
+          Select the packages you want to compare, then expand any category below to inspect specifications side by side across all selected packages.
         </p>
       </div>
 
       <div class="compare-toolbar">
         <div class="compare-toolbar-row">
           <div>
-            <span class="toolbar-group-label">1. Select Packages to Compare</span>
+            <span class="toolbar-group-label">Select Packages to Compare</span>
             <div class="pkg-picker-pills" id="pkgPickerPills"></div>
-          </div>
-
-          <div>
-            <span class="toolbar-group-label">Table Orientation</span>
-            <div class="orientation-switch" role="group" aria-label="Table Orientation">
-              <button type="button" class="orient-btn active" data-orient="rows">Packages on Y-Axis</button>
-              <button type="button" class="orient-btn" data-orient="cols">Packages on X-Axis</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="compare-toolbar-row" style="padding-top: 14px; border-top: 1px solid var(--border);">
-          <div>
-            <span class="toolbar-group-label">2. Choose Specification Category</span>
-            <div class="filter-pills" id="compareFilterPills"></div>
           </div>
 
           <label class="diff-toggle">

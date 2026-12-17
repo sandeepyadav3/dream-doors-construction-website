@@ -19,10 +19,9 @@
   let activeRoomIndex = 0;
   let autoTourTimer = null;
 
-  // Comparison state
+  // Comparison state (X-axis packages + single-open accordion category)
   let selectedComparePackages = new Set(PACKAGES.map((p) => p.id));
-  let compareOrientation = "rows";
-  let compareSectionFilter = "structure";
+  let expandedCompareSection = null;
   let compareDiffOnly = false;
 
   let calcState = {
@@ -831,21 +830,10 @@
   }
 
   // ==========================================================================
-  // 5. Flexible Package Comparison (Y-Axis Default + Multi-Picker)
+  // 5. Side-by-Side Package Comparison (X-Axis + Exclusive Collapsible Panels)
   // ==========================================================================
   function initComparison() {
     renderPackagePickerPills();
-    renderSectionFilterPills();
-
-    $$(".orient-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        compareOrientation = btn.dataset.orient;
-        $$(".orient-btn").forEach((b) =>
-          b.classList.toggle("active", b.dataset.orient === compareOrientation)
-        );
-        renderComparisonTable();
-      });
-    });
 
     $("#diffOnlyToggle").addEventListener("change", (e) => {
       compareDiffOnly = e.target.checked;
@@ -898,159 +886,96 @@
     }
   }
 
-  function renderSectionFilterPills() {
-    const pillsEl = $("#compareFilterPills");
-    const filters = [...TOUR_SECTIONS, { id: "all", name: "All Sections" }];
+  function renderComparisonTable() {
+    const activePackages = PACKAGES.filter((p) => selectedComparePackages.has(p.id));
+    const table = $("#compareTable");
 
-    pillsEl.innerHTML = filters
-      .map(
-        (f) => `
-      <button type="button" class="filter-pill ${f.id === compareSectionFilter ? "active" : ""}" data-filter="${f.id}">
-        ${f.name}
-      </button>`
-      )
-      .join("");
+    const thead = `
+      <thead>
+        <tr>
+          <th>Specification</th>
+          ${activePackages
+            .map(
+              (p) => `
+            <th>
+              ${p.name}
+              <span class="compare-th-price">${p.priceFormatted}/sqft</span>
+            </th>`
+            )
+            .join("")}
+        </tr>
+      </thead>`;
 
-    pillsEl.querySelectorAll(".filter-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        compareSectionFilter = btn.dataset.filter;
-        pillsEl.querySelectorAll(".filter-pill").forEach((b) =>
-          b.classList.toggle("active", b.dataset.filter === compareSectionFilter)
+    let tbodyRows = "";
+    TOUR_SECTIONS.forEach((sec) => {
+      const baseItems = PACKAGES[0].sections[sec.id] || [];
+      const matchingRows = [];
+
+      baseItems.forEach((item, idx) => {
+        const vals = activePackages.map((p) =>
+          p.sections[sec.id][idx] ? p.sections[sec.id][idx].value : "—"
         );
+        const allSame =
+          activePackages.length > 1 &&
+          vals.every((v) => v.toLowerCase() === vals[0].toLowerCase());
+        if (compareDiffOnly && allSame) return;
+
+        matchingRows.push(`
+          <tr class="compare-spec-row">
+            <td class="compare-spec-name">${item.label}</td>
+            ${vals.map((v) => `<td>${v}</td>`).join("")}
+          </tr>`);
+      });
+
+      const isExpanded = expandedCompareSection === sec.id;
+      const countLabel =
+        matchingRows.length === 0
+          ? "No differences"
+          : `${matchingRows.length} ${matchingRows.length === 1 ? "spec" : "specs"}`;
+
+      tbodyRows += `
+        <tr class="compare-acc-row ${isExpanded ? "expanded" : ""}">
+          <td colspan="${activePackages.length + 1}">
+            <button type="button"
+                    class="compare-acc-btn"
+                    data-acc-sec="${sec.id}"
+                    aria-expanded="${isExpanded}">
+              <span class="compare-acc-left">
+                <span class="compare-acc-step">${sec.step}</span>
+                <span>${sec.name}</span>
+              </span>
+              <span class="compare-acc-right">
+                <span>${countLabel}</span>
+                <span class="compare-acc-chevron" aria-hidden="true">${isExpanded ? "−" : "+"}</span>
+              </span>
+            </button>
+          </td>
+        </tr>`;
+
+      if (isExpanded) {
+        if (matchingRows.length > 0) {
+          tbodyRows += matchingRows.join("");
+        } else {
+          tbodyRows += `
+            <tr>
+              <td colspan="${activePackages.length + 1}" class="compare-empty-msg">
+                All specifications in <strong>${sec.name}</strong> are identical across your selected packages. Uncheck <strong>Show differences only</strong> to view them.
+              </td>
+            </tr>`;
+        }
+      }
+    });
+
+    table.innerHTML = `${thead}<tbody>${tbodyRows}</tbody>`;
+
+    // Exclusive accordion toggle: expanding one category collapses all others across all selected packages
+    table.querySelectorAll(".compare-acc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const secId = btn.dataset.accSec;
+        expandedCompareSection = expandedCompareSection === secId ? null : secId;
         renderComparisonTable();
       });
     });
-  }
-
-  function renderComparisonTable() {
-    const activePackages = PACKAGES.filter((p) => selectedComparePackages.has(p.id));
-    const sectionsToRender =
-      compareSectionFilter === "all"
-        ? TOUR_SECTIONS
-        : TOUR_SECTIONS.filter((s) => s.id === compareSectionFilter);
-
-    const table = $("#compareTable");
-
-    if (compareOrientation === "rows") {
-      const columns = [];
-      sectionsToRender.forEach((sec) => {
-        const baseItems = PACKAGES[0].sections[sec.id] || [];
-        baseItems.forEach((item, idx) => {
-          const vals = activePackages.map((p) =>
-            p.sections[sec.id][idx] ? p.sections[sec.id][idx].value : "—"
-          );
-          const allSame =
-            activePackages.length > 1 &&
-            vals.every((v) => v.toLowerCase() === vals[0].toLowerCase());
-          if (compareDiffOnly && allSame) return;
-
-          columns.push({
-            sectionName: sec.name,
-            sectionId: sec.id,
-            itemIdx: idx,
-            label: item.label,
-          });
-        });
-      });
-
-      if (columns.length === 0) {
-        table.innerHTML = `<tbody><tr><td class="compare-empty-msg">All specifications in this category are identical across your selected packages. Uncheck <strong>Show differences only</strong> to view them.</td></tr></tbody>`;
-        return;
-      }
-
-      const thead = `
-        <thead>
-          <tr>
-            <th class="compare-pkg-sticky">Package (${activePackages.length})</th>
-            ${columns
-              .map(
-                (col) => `
-              <th>
-                ${compareSectionFilter === "all" ? `<span class="compare-th-sub">${col.sectionName}</span>` : ""}
-                ${col.label}
-              </th>`
-              )
-              .join("")}
-          </tr>
-        </thead>`;
-
-      const tbody = `
-        <tbody>
-          ${activePackages
-            .map(
-              (pkg) => `
-            <tr>
-              <td class="compare-pkg-sticky">
-                <span class="pkg-row-title">${pkg.name}</span>
-                <span class="pkg-row-price">${pkg.priceFormatted} / sq.ft</span>
-                <span class="pkg-row-badge">${pkg.badge}</span>
-              </td>
-              ${columns
-                .map((col) => {
-                  const spec = pkg.sections[col.sectionId][col.itemIdx];
-                  return `<td>${spec ? spec.value : "—"}</td>`;
-                })
-                .join("")}
-            </tr>`
-            )
-            .join("")}
-        </tbody>`;
-
-      table.innerHTML = thead + tbody;
-    } else {
-      const thead = `
-        <thead>
-          <tr>
-            <th>Specification</th>
-            ${activePackages
-              .map(
-                (p) => `
-              <th class="${p.id === "premium" ? "col-popular" : ""}">
-                ${p.name}
-                <span class="compare-th-price">${p.priceFormatted}/sqft</span>
-              </th>`
-              )
-              .join("")}
-          </tr>
-        </thead>`;
-
-      let tbodyRows = "";
-      sectionsToRender.forEach((sec) => {
-        const baseItems = PACKAGES[0].sections[sec.id] || [];
-        const matchingRows = [];
-
-        baseItems.forEach((item, idx) => {
-          const vals = activePackages.map((p) =>
-            p.sections[sec.id][idx] ? p.sections[sec.id][idx].value : "—"
-          );
-          const allSame =
-            activePackages.length > 1 &&
-            vals.every((v) => v.toLowerCase() === vals[0].toLowerCase());
-          if (compareDiffOnly && allSame) return;
-
-          matchingRows.push(`
-            <tr>
-              <td class="compare-spec-name">${item.label}</td>
-              ${vals.map((v) => `<td>${v}</td>`).join("")}
-            </tr>`);
-        });
-
-        if (matchingRows.length > 0) {
-          tbodyRows += `
-            <tr class="compare-section-row">
-              <td colspan="${activePackages.length + 1}" class="compare-section-cell">${sec.step} &middot; ${sec.name}</td>
-            </tr>
-            ${matchingRows.join("")}`;
-        }
-      });
-
-      if (!tbodyRows) {
-        table.innerHTML = `<tbody><tr><td class="compare-empty-msg">All specifications in this category are identical across your selected packages.</td></tr></tbody>`;
-        return;
-      }
-
-      table.innerHTML = `${thead}<tbody>${tbodyRows}</tbody>`;
-    }
   }
 
   // 6. Construction Cost Calculator
