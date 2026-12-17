@@ -1289,6 +1289,35 @@ body.hide-placeholders .placeholder-tag {
   margin: 0;
 }
 
+
+.pano-pkg-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: rgba(16, 15, 14, 0.72);
+  backdrop-filter: blur(12px);
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pano-pkg-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pano-pkg-btn.active {
+  background: var(--terracotta);
+  color: var(--white);
+}
+
 .pano-close-btn {
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.28);
@@ -2316,7 +2345,7 @@ input[type="range"] {
   }
 
   .pano-compass {
-    top: 84px;
+    top: 122px;
   }
 }
 

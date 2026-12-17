@@ -73,6 +73,12 @@ const TOUR_SECTIONS = [
     roomCaption: "RCC framed strength, branded steel & M20/M25 concrete, and precision masonry.",
     image: "assets/tour-structure.jpg",
     panoImage: "assets/pano-structure.jpg",
+    panosByPackage: {
+      fundamental: "assets/pano-structure-fundamental.jpg",
+      superior: "assets/pano-structure-superior.jpg",
+      premium: "assets/pano-structure-premium.jpg",
+      grandeur: "assets/pano-structure.jpg",
+    },
     imagesByPackage: {
       fundamental: "assets/tour-structure-fundamental.jpg",
       superior: "assets/tour-structure-superior.jpg",
@@ -92,6 +98,12 @@ const TOUR_SECTIONS = [
     roomCaption: "Backsplash tiles, ergonomic sinks, and plumbing fixtures tailored to your tier.",
     image: "assets/tour-kitchen.jpg",
     panoImage: "assets/pano-kitchen.jpg",
+    panosByPackage: {
+      fundamental: "assets/pano-kitchen-fundamental.jpg",
+      superior: "assets/pano-kitchen-superior.jpg",
+      premium: "assets/pano-kitchen-premium.jpg",
+      grandeur: "assets/pano-kitchen.jpg",
+    },
     imagesByPackage: {
       fundamental: "assets/tour-kitchen-fundamental.jpg",
       superior: "assets/tour-kitchen-superior.jpg",
@@ -111,6 +123,12 @@ const TOUR_SECTIONS = [
     roomCaption: "From practical teak & UPVC frames to grand custom teak doors and Honne timber sliders.",
     image: "assets/tour-doors-windows.jpg",
     panoImage: "assets/pano-doors-windows.jpg",
+    panosByPackage: {
+      fundamental: "assets/pano-doors-windows-fundamental.jpg",
+      superior: "assets/pano-doors-windows-superior.jpg",
+      premium: "assets/pano-doors-windows-premium.jpg",
+      grandeur: "assets/pano-doors-windows.jpg",
+    },
     imagesByPackage: {
       fundamental: "assets/tour-doors-fundamental.jpg",
       superior: "assets/tour-doors-superior.jpg",
@@ -130,6 +148,12 @@ const TOUR_SECTIONS = [
     roomCaption: "Fireproof wiring and modular switches engineered for everyday reliability and ambiance.",
     image: "assets/tour-electrical.jpg",
     panoImage: "assets/pano-electrical.jpg",
+    panosByPackage: {
+      fundamental: "assets/pano-electrical-fundamental.jpg",
+      superior: "assets/pano-electrical-superior.jpg",
+      premium: "assets/pano-electrical-premium.jpg",
+      grandeur: "assets/pano-electrical.jpg",
+    },
     imagesByPackage: {
       fundamental: "assets/tour-electrical-fundamental.jpg",
       superior: "assets/tour-electrical-superior.jpg",
@@ -149,6 +173,12 @@ const TOUR_SECTIONS = [
     roomCaption: "Upgrading from 7' practical ceramic tiling to 10' full-height stone & luxury Kohler suites.",
     image: "assets/tour-bathroom.jpg",
     panoImage: "assets/pano-bathroom.jpg",
+    panosByPackage: {
+      fundamental: "assets/pano-bathroom-fundamental.jpg",
+      superior: "assets/pano-bathroom-superior.jpg",
+      premium: "assets/pano-bathroom-premium.jpg",
+      grandeur: "assets/pano-bathroom.jpg",
+    },
     imagesByPackage: {
       fundamental: "assets/tour-bathroom-fundamental.jpg",
       superior: "assets/tour-bathroom-superior.jpg",
@@ -168,6 +198,12 @@ const TOUR_SECTIONS = [
     roomCaption: "Birla putty base coats paired with Tractor, Apcolite, or Royale luxury emulsions.",
     image: "assets/tour-paint.jpg",
     panoImage: "assets/pano-paint.jpg",
+    panosByPackage: {
+      fundamental: "assets/pano-paint-fundamental.jpg",
+      superior: "assets/pano-paint-superior.jpg",
+      premium: "assets/pano-paint-premium.jpg",
+      grandeur: "assets/pano-paint.jpg",
+    },
     imagesByPackage: {
       fundamental: "assets/tour-paint-fundamental.jpg",
       superior: "assets/tour-paint-superior.jpg",
@@ -187,6 +223,12 @@ const TOUR_SECTIONS = [
     roomCaption: "Progressing from glossy vitrified tiles to large-format granite and ₹250/sqft Italian marble.",
     image: "assets/tour-flooring.jpg",
     panoImage: "assets/pano-flooring.jpg",
+    panosByPackage: {
+      fundamental: "assets/pano-flooring-fundamental.jpg",
+      superior: "assets/pano-flooring-superior.jpg",
+      premium: "assets/pano-flooring-premium.jpg",
+      grandeur: "assets/pano-flooring.jpg",
+    },
     imagesByPackage: {
       fundamental: "assets/tour-flooring-fundamental.jpg",
       superior: "assets/tour-flooring-superior.jpg",
@@ -206,6 +248,12 @@ const TOUR_SECTIONS = [
     roomCaption: "Sintex tanks, 6,000–10,000 L sumps, and MS enamel to SS + glass architectural railings.",
     image: "assets/tour-miscellaneous.jpg",
     panoImage: "assets/pano-miscellaneous.jpg",
+    panosByPackage: {
+      fundamental: "assets/pano-miscellaneous-fundamental.jpg",
+      superior: "assets/pano-miscellaneous-superior.jpg",
+      premium: "assets/pano-miscellaneous-premium.jpg",
+      grandeur: "assets/pano-miscellaneous.jpg",
+    },
     imagesByPackage: {
       fundamental: "assets/tour-exterior-fundamental.jpg",
       superior: "assets/tour-miscellaneous-superior.jpg",

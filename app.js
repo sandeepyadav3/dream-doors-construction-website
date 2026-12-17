@@ -79,7 +79,10 @@
     return room.image;
   }
 
-  function getRoomPanoImage(room) {
+  function getRoomPanoImage(room, pkgId) {
+    if (room.panosByPackage && room.panosByPackage[pkgId]) {
+      return room.panosByPackage[pkgId];
+    }
     return room.panoImage || room.image;
   }
 
@@ -640,6 +643,26 @@
     });
   }
 
+  function renderPanoPackagePills() {
+    const wrap = $("#panoPkgPills");
+    if (!wrap) return;
+    wrap.innerHTML = PACKAGES.map(
+      (p) => `
+      <button type="button" class="pano-pkg-btn ${p.id === activePackageId ? "active" : ""}" data-pano-pkg="${p.id}">
+        ${p.name}
+      </button>`
+    ).join("");
+
+    wrap.querySelectorAll(".pano-pkg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePackageId = btn.dataset.panoPkg;
+        updatePackageSelection(false);
+        renderPanoPackagePills();
+        loadPanoRoom();
+      });
+    });
+  }
+
   function openPanoModal(roomIdx, initialDir = 1) {
     stopAutoTour();
     pano.roomIndex = roomIdx;
@@ -656,6 +679,7 @@
     $("#panoModal").classList.add("open");
     document.body.classList.add("modal-open");
 
+    renderPanoPackagePills();
     resizePanoCanvas();
     loadPanoRoom();
     startPanoRenderLoop();
@@ -713,10 +737,12 @@
 
   function loadPanoRoom() {
     const targetIdx = pano.roomIndex;
+    const targetPkg = activePackageId;
     const room = TOUR_SECTIONS[targetIdx] || TOUR_SECTIONS[0];
-    const src = getRoomPanoImage(room);
+    const pkg = getPackage(targetPkg);
+    const src = getRoomPanoImage(room, targetPkg);
 
-    $("#panoEyebrow").textContent = `360° FULL-ROOM PANORAMA · STOP ${room.step} OF 08`;
+    $("#panoEyebrow").textContent = `360° FULL-ROOM PANORAMA · STOP ${room.step} OF 08 · ${pkg.name.toUpperCase()} (${pkg.priceFormatted}/SQFT)`;
     $("#panoTitle").textContent = `${room.name} — ${room.roomTitle}`;
 
     if (pano.imgCache.has(src)) {
@@ -724,7 +750,7 @@
       return;
     }
 
-    // Clear previous room immediately so switching stops never shows a stale panorama
+    // Clear previous panorama immediately while loading the new tier/room
     pano.seamCanvas = null;
     const canvas = $("#panoCanvas");
     if (canvas) {
@@ -737,7 +763,7 @@
     img.onload = () => {
       const strip = buildCylindricalStrip(img);
       pano.imgCache.set(src, strip);
-      if (pano.open && pano.roomIndex === targetIdx) {
+      if (pano.open && pano.roomIndex === targetIdx && activePackageId === targetPkg) {
         pano.seamCanvas = strip;
       }
     };
