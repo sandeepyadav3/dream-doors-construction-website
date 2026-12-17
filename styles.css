@@ -666,14 +666,14 @@ body.hide-placeholders .placeholder-tag {
 .pkg-summary-strip {
   background: #1F1D1B;
   color: var(--white);
-  padding: 26px 0 34px;
+  padding: 18px 0 20px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .pkg-summary-tagline {
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.82);
-  margin: 0 0 20px;
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0;
   max-width: 780px;
 }
 
@@ -756,11 +756,10 @@ body.hide-placeholders .placeholder-tag {
   inset: 0;
   z-index: 2;
   background: linear-gradient(
-    90deg,
-    rgba(16, 15, 14, 0.86) 0%,
-    rgba(16, 15, 14, 0.56) 40%,
-    rgba(16, 15, 14, 0.14) 72%,
-    rgba(16, 15, 14, 0.48) 100%
+    180deg,
+    rgba(16, 15, 14, 0.24) 0%,
+    rgba(16, 15, 14, 0.08) 45%,
+    rgba(16, 15, 14, 0.52) 100%
   );
   pointer-events: none;
 }
@@ -1082,36 +1081,36 @@ body.hide-placeholders .placeholder-tag {
   color: var(--charcoal);
 }
 
-/* Scrolling Spec Cards Overlay */
+/* Compact Floating Room Cards Overlay (Lower-Left so room visuals shine) */
 .tour-chapters {
   position: relative;
   z-index: 10;
-  margin-top: -92vh;
-  padding-bottom: 14vh;
+  margin-top: -86vh;
+  padding-bottom: 12vh;
   pointer-events: none;
 }
 
 .tour-chapter {
-  min-height: 92vh;
+  min-height: 78vh;
   display: flex;
-  align-items: center;
-  padding: 32px 0;
+  align-items: flex-end;
+  padding: 24px 0 96px;
 }
 
 .tour-card {
   pointer-events: auto;
-  width: min(500px, 100%);
-  background: rgba(250, 247, 242, 0.93);
-  backdrop-filter: blur(16px);
+  width: min(420px, 100%);
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(18px);
   color: var(--ink);
-  border-radius: var(--radius-lg);
-  padding: 28px 30px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-left: 5px solid transparent;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
-  opacity: 0.5;
-  transform: translateY(14px);
-  transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.35s ease;
+  border-radius: 16px;
+  padding: 20px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-left: 4px solid transparent;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.36);
+  opacity: 0.42;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.35s ease;
 }
 
 .tour-chapter.active .tour-card {
@@ -2624,5 +2623,19 @@ input[type="range"] {
 
   .whatsapp-fab {
     padding: 14px;
+  }
+}
+
+
+/* Compact STOP card refinement & hide duplicate caption on desktop right HUD */
+.tour-card-sub {
+  margin: 8px 0 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+@media (min-width: 901px) {
+  .tour-hud-caption {
+    display: none;
   }
 }

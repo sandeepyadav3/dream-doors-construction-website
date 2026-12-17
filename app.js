@@ -209,7 +209,6 @@
             </button>
           </div>
           <p class="tour-card-sub">${room.roomCaption}</p>
-          <ul class="spec-list" data-spec-list="${room.id}"></ul>
         </article>
       </div>`
     ).join("");
@@ -340,43 +339,8 @@
 
     // Update Brochure 5-column summary
     $("#pkgSummaryTagline").textContent = pkg.tagline;
-    $("#pkgSummaryGrid").innerHTML = `
-      <div class="pkg-summary-cell">
-        <div class="pkg-summary-label">Price</div>
-        <div class="pkg-summary-val">${pkg.priceFormatted}/- per Sqft</div>
-      </div>
-      <div class="pkg-summary-cell">
-        <div class="pkg-summary-label">Structure</div>
-        <div class="pkg-summary-val">${pkg.highlights.structure}</div>
-      </div>
-      <div class="pkg-summary-cell">
-        <div class="pkg-summary-label">Floor to Floor</div>
-        <div class="pkg-summary-val">${pkg.highlights.floorHeight}</div>
-      </div>
-      <div class="pkg-summary-cell">
-        <div class="pkg-summary-label">Paint</div>
-        <div class="pkg-summary-val">${pkg.highlights.paint}</div>
-      </div>
-      <div class="pkg-summary-cell">
-        <div class="pkg-summary-label">Flooring</div>
-        <div class="pkg-summary-val">${pkg.highlights.flooring}</div>
-      </div>
-    `;
 
-    // Update specs inside every room card
-    TOUR_SECTIONS.forEach((room) => {
-      const listEl = $(`[data-spec-list="${room.id}"]`);
-      const items = pkg.sections[room.id] || [];
-      listEl.innerHTML = items
-        .map(
-          (item) => `
-          <li class="spec-item">
-            <span class="spec-label">${item.label}</span>
-            <span class="spec-val">${item.value}</span>
-          </li>`
-        )
-        .join("");
-    });
+
 
     $$("[data-card-pkg-chip]").forEach((chip) => {
       chip.textContent = `${pkg.name} · ${pkg.priceFormatted}/sqft`;

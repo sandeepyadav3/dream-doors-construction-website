@@ -21,9 +21,9 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a href="#packages">3D Package Tour</a>
+        <a href="#compare">Packages</a>
+        <a href="#packages">3D Tour</a>
         <a href="#projects">Our Work</a>
-        <a href="#compare">Compare</a>
         <a href="#calculator">Cost Calculator</a>
         <a href="#brands">Brands</a>
         <a href="#process">How It Works</a>
@@ -126,6 +126,36 @@
     </div>
   </section>
 
+  <!-- Side-by-Side Comparison (X-Axis Packages + Collapsible Category Panels) -->
+  <section class="section section-alt" id="compare">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Custom Specification Matrix</div>
+        <h2 class="section-title">Compare Any Packages Side by Side</h2>
+        <p class="section-lead">
+          Select the packages you want to compare, then expand any category below to inspect specifications side by side across all selected packages.
+        </p>
+      </div>
+
+      <div class="compare-toolbar">
+        <div class="compare-toolbar-row">
+          <div>
+            <span class="toolbar-group-label">Select Packages to Compare</span>
+            <div class="pkg-picker-pills" id="pkgPickerPills"></div>
+          </div>
+
+          <label class="diff-toggle">
+            <input type="checkbox" id="diffOnlyToggle" />
+            <span>Show differences only</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="pkg-compare-grid" id="compareCardsGrid"></div>
+    </div>
+  </section>
+
+  
   <!-- ========================================================================
        SIGNATURE SECTION: 3D Walkthrough-Style Package Tour + 360° Room Views
        ======================================================================== -->
@@ -140,7 +170,7 @@
               Scroll to glide room-to-room, switch packages to see real finish upgrades from <strong>Fundamental</strong> to <strong>Grandeur</strong>, or click <strong>360° View</strong> on any stop to look around the room.
             </p>
           </div>
-          <a href="#compare" class="btn btn-outline-light">Compare Packages &darr;</a>
+          <a href="#compare" class="btn btn-outline-light">Compare Packages &uarr;</a>
         </div>
       </div>
     </div>
@@ -164,7 +194,6 @@
     <div class="pkg-summary-strip">
       <div class="container">
         <p class="pkg-summary-tagline" id="pkgSummaryTagline"></p>
-        <div class="pkg-summary-grid" id="pkgSummaryGrid"></div>
       </div>
     </div>
 
@@ -291,36 +320,7 @@
     </div>
   </section>
 
-  <!-- Side-by-Side Comparison (X-Axis Packages + Collapsible Category Panels) -->
-  <section class="section" id="compare">
-    <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">Custom Specification Matrix</div>
-        <h2 class="section-title">Compare Any Packages Side by Side</h2>
-        <p class="section-lead">
-          Select the packages you want to compare, then expand any category below to inspect specifications side by side across all selected packages.
-        </p>
-      </div>
-
-      <div class="compare-toolbar">
-        <div class="compare-toolbar-row">
-          <div>
-            <span class="toolbar-group-label">Select Packages to Compare</span>
-            <div class="pkg-picker-pills" id="pkgPickerPills"></div>
-          </div>
-
-          <label class="diff-toggle">
-            <input type="checkbox" id="diffOnlyToggle" />
-            <span>Show differences only</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="pkg-compare-grid" id="compareCardsGrid"></div>
-    </div>
-  </section>
-
-  <!-- Interactive Construction Cost Calculator -->
+<!-- Interactive Construction Cost Calculator -->
   <section class="section section-alt" id="calculator">
     <div class="container">
       <div class="section-header">
@@ -512,9 +512,9 @@
           <p>Your Dreams, Our Execution. Turnkey residential home construction across Bengaluru built on quality, trust, and assurance.</p>
         </div>
         <div class="footer-links">
+          <a href="#compare">Packages</a>
           <a href="#packages">3D Package Tour</a>
           <a href="#projects">Our Work</a>
-          <a href="#compare">Compare Packages</a>
           <a href="#calculator">Cost Calculator</a>
           <a href="#brands">Brands</a>
           <a href="#process">How It Works</a>
