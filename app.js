@@ -888,92 +888,92 @@
 
   function renderComparisonTable() {
     const activePackages = PACKAGES.filter((p) => selectedComparePackages.has(p.id));
-    const table = $("#compareTable");
+    const grid = $("#compareCardsGrid");
+    if (!grid) return;
 
-    const thead = `
-      <thead>
-        <tr>
-          <th>Specification</th>
-          ${activePackages
-            .map(
-              (p) => `
-            <th>
-              ${p.name}
-              <span class="compare-th-price">${p.priceFormatted}/sqft</span>
-            </th>`
-            )
-            .join("")}
-        </tr>
-      </thead>`;
+    grid.style.setProperty("--compare-cols", String(Math.min(4, Math.max(1, activePackages.length))));
 
-    let tbodyRows = "";
-    TOUR_SECTIONS.forEach((sec) => {
-      const baseItems = PACKAGES[0].sections[sec.id] || [];
-      const matchingRows = [];
+    const chevronSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
 
-      baseItems.forEach((item, idx) => {
-        const vals = activePackages.map((p) =>
-          p.sections[sec.id][idx] ? p.sections[sec.id][idx].value : "—"
-        );
-        const allSame =
-          activePackages.length > 1 &&
-          vals.every((v) => v.toLowerCase() === vals[0].toLowerCase());
-        if (compareDiffOnly && allSame) return;
+    grid.innerHTML = activePackages
+      .map((pkg) => {
+        const categoriesHtml = TOUR_SECTIONS.map((sec) => {
+          const isOpen = expandedCompareSection === sec.id;
+          const baseItems = PACKAGES[0].sections[sec.id] || [];
 
-        matchingRows.push(`
-          <tr class="compare-spec-row">
-            <td class="compare-spec-name">${item.label}</td>
-            ${vals.map((v) => `<td>${v}</td>`).join("")}
-          </tr>`);
-      });
+          let panelHtml = "";
+          if (isOpen) {
+            const rows = [];
+            baseItems.forEach((item, idx) => {
+              const vals = activePackages.map((p) =>
+                p.sections[sec.id][idx] ? p.sections[sec.id][idx].value : "—"
+              );
+              const allSame =
+                activePackages.length > 1 &&
+                vals.every((v) => v.toLowerCase() === vals[0].toLowerCase());
+              if (compareDiffOnly && allSame) return;
 
-      const isExpanded = expandedCompareSection === sec.id;
-      const countLabel =
-        matchingRows.length === 0
-          ? "No differences"
-          : `${matchingRows.length} ${matchingRows.length === 1 ? "spec" : "specs"}`;
+              const spec = pkg.sections[sec.id][idx];
+              rows.push(`
+                <tr>
+                  <td>${item.label}</td>
+                  <td>${spec ? spec.value : "—"}</td>
+                </tr>`);
+            });
 
-      tbodyRows += `
-        <tr class="compare-acc-row ${isExpanded ? "expanded" : ""}">
-          <td colspan="${activePackages.length + 1}">
-            <button type="button"
-                    class="compare-acc-btn"
-                    data-acc-sec="${sec.id}"
-                    aria-expanded="${isExpanded}">
-              <span class="compare-acc-left">
-                <span class="compare-acc-step">${sec.step}</span>
+            panelHtml =
+              rows.length > 0
+                ? `<div class="pkg-acc-panel"><table class="pkg-spec-mini-table"><tbody>${rows.join("")}</tbody></table></div>`
+                : `<div class="pkg-acc-panel"><p class="pkg-acc-empty">Identical across selected packages.</p></div>`;
+          }
+
+          return `
+            <div class="pkg-acc-item ${isOpen ? "open" : ""}">
+              <button type="button"
+                      class="pkg-acc-trigger"
+                      data-acc-sec="${sec.id}"
+                      aria-expanded="${isOpen}">
                 <span>${sec.name}</span>
-              </span>
-              <span class="compare-acc-right">
-                <span>${countLabel}</span>
-                <span class="compare-acc-chevron" aria-hidden="true">${isExpanded ? "−" : "+"}</span>
-              </span>
-            </button>
-          </td>
-        </tr>`;
+                <span class="pkg-acc-arrow" aria-hidden="true">${chevronSvg}</span>
+              </button>
+              ${panelHtml}
+            </div>`;
+        }).join("");
 
-      if (isExpanded) {
-        if (matchingRows.length > 0) {
-          tbodyRows += matchingRows.join("");
-        } else {
-          tbodyRows += `
-            <tr>
-              <td colspan="${activePackages.length + 1}" class="compare-empty-msg">
-                All specifications in <strong>${sec.name}</strong> are identical across your selected packages. Uncheck <strong>Show differences only</strong> to view them.
-              </td>
-            </tr>`;
-        }
-      }
-    });
+        return `
+          <article class="pkg-compare-card">
+            <header class="pkg-compare-head">
+              <h3 class="pkg-compare-title">${pkg.name} Package</h3>
+              <span class="pkg-compare-badge">(${pkg.badge})</span>
+              <div class="pkg-compare-price">${pkg.priceFormatted} / Sq.Ft.</div>
+            </header>
+            <div class="pkg-compare-body">
+              ${categoriesHtml}
+            </div>
+            <footer class="pkg-compare-foot">
+              <button type="button" class="pkg-enquire-btn" data-enquire-pkg="${pkg.id}">
+                Enquire Now
+              </button>
+            </footer>
+          </article>`;
+      })
+      .join("");
 
-    table.innerHTML = `${thead}<tbody>${tbodyRows}</tbody>`;
-
-    // Exclusive accordion toggle: expanding one category collapses all others across all selected packages
-    table.querySelectorAll(".compare-acc-btn").forEach((btn) => {
+    // Synchronized exclusive accordion: clicking a category in any card collapses others & opens it in ALL cards
+    grid.querySelectorAll(".pkg-acc-trigger").forEach((btn) => {
       btn.addEventListener("click", () => {
         const secId = btn.dataset.accSec;
         expandedCompareSection = expandedCompareSection === secId ? null : secId;
         renderComparisonTable();
+      });
+    });
+
+    // Wire per-package Enquire Now button -> WhatsApp
+    grid.querySelectorAll(".pkg-enquire-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pkg = getPackage(btn.dataset.enquirePkg);
+        const msg = `Hi Dream Doors Constructions, I'd like to enquire about your ${pkg.name} Package (${pkg.priceFormatted}/sq.ft) for my home construction in Bengaluru.`;
+        window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
       });
     });
   }
