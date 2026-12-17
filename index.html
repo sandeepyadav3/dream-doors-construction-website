@@ -354,36 +354,37 @@
             Quick Bengaluru Plot Presets
           </label>
           <div class="calc-presets" id="calcPresets">
-            <button type="button" class="preset-btn" data-sqft="1800">30&times;40 · G+1 (1,800 sqft)</button>
-            <button type="button" class="preset-btn active" data-sqft="2600">30&times;40 · G+2 (2,600 sqft)</button>
-            <button type="button" class="preset-btn" data-sqft="3400">30&times;50 · G+2 (3,400 sqft)</button>
-            <button type="button" class="preset-btn" data-sqft="4800">40&times;60 · G+2 (4,800 sqft)</button>
+            <button type="button" class="preset-btn" data-sqft="600" data-floors="2">20&times;30 (600 sqft)</button>
+            <button type="button" class="preset-btn active" data-sqft="1200" data-floors="3">30&times;40 (1,200 sqft)</button>
+            <button type="button" class="preset-btn" data-sqft="1500" data-floors="3">30&times;50 (1,500 sqft)</button>
+            <button type="button" class="preset-btn" data-sqft="2400" data-floors="3">40&times;60 (2,400 sqft)</button>
           </div>
 
           <div class="field" style="margin-bottom: 24px;">
             <div class="range-header">
-              <label for="calcSqftRange" style="margin:0;">Estimated Built-Up Area (sq.ft)</label>
-              <span class="range-value" id="calcSqftDisplay">2,600 sq.ft</span>
+              <label for="calcSqftRange" style="margin:0;">Area per Floor (sq.ft)</label>
+              <span class="range-value" id="calcSqftDisplay">1,200 sq.ft</span>
             </div>
-            <input type="range" id="calcSqftRange" min="800" max="8000" step="50" value="2600" />
+            <input type="range" id="calcSqftRange" min="400" max="5000" step="50" value="1200" />
             <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--muted); margin-top:4px;">
-              <span>800 sq.ft</span>
-              <span>8,000 sq.ft</span>
+              <span>400 sq.ft</span>
+              <span>5,000 sq.ft</span>
             </div>
           </div>
 
           <div class="form-row-2" style="margin-bottom: 24px;">
             <div class="field">
-              <label for="calcSqftInput">Or enter exact sq.ft</label>
-              <input type="number" id="calcSqftInput" min="500" max="20000" value="2600" />
+              <label for="calcSqftInput">Or enter exact area per floor (sq.ft)</label>
+              <input type="number" id="calcSqftInput" min="300" max="20000" value="1200" />
             </div>
             <div class="field">
               <label for="calcFloors">Number of Floors</label>
               <select id="calcFloors">
-                <option value="G+1">Ground + 1 Floor</option>
-                <option value="G+2" selected>Ground + 2 Floors</option>
-                <option value="G+3">Ground + 3 Floors</option>
-                <option value="G+4">Ground + 4 Floors</option>
+                <option value="1">Ground Only (1 Floor)</option>
+                <option value="2">Ground + 1 (2 Floors)</option>
+                <option value="3" selected>Ground + 2 (3 Floors)</option>
+                <option value="4">Ground + 3 (4 Floors)</option>
+                <option value="5">Ground + 4 (5 Floors)</option>
               </select>
             </div>
           </div>
@@ -396,8 +397,8 @@
 
         <div class="calc-result-card">
           <div class="calc-total-label">Estimated Turnkey Build Cost</div>
-          <div class="calc-total-amount" id="calcTotalShort">₹57.17 Lakhs</div>
-          <div class="calc-total-sub" id="calcTotalExact">Exact: ₹57,17,400</div>
+          <div class="calc-total-amount" id="calcTotalShort">₹79.16 Lakhs</div>
+          <div class="calc-total-sub" id="calcTotalExact">Exact Estimate: ₹79,16,400</div>
 
           <div class="calc-breakdown">
             <div class="calc-row">
@@ -409,8 +410,12 @@
               <strong id="calcResRate">₹2,199 / sq.ft</strong>
             </div>
             <div class="calc-row">
-              <span>Built-up Area</span>
-              <strong id="calcResArea">2,600 sq.ft (G+2)</strong>
+              <span>Area &times; Floors</span>
+              <strong id="calcResFormula">1,200 sq.ft &times; 3 Floors (G+2)</strong>
+            </div>
+            <div class="calc-row">
+              <span>Total Built-Up Area</span>
+              <strong id="calcResArea">3,600 sq.ft</strong>
             </div>
             <div class="calc-row">
               <span>Floor-to-Floor Height</span>
@@ -549,7 +554,6 @@
         <h3 class="pano-title" id="panoTitle">The Structural Core</h3>
       </div>
 
-      <div class="pano-pkg-pills" id="panoPkgPills" aria-label="Switch package tier inside 360 view"></div>
 
       <button type="button" class="pano-close-btn" id="panoCloseBtn">&times; Exit 360&deg;</button>
     </div>

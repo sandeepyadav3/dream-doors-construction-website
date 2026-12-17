@@ -26,8 +26,8 @@
   let compareDiffOnly = false;
 
   let calcState = {
-    sqft: 2600,
-    floors: "G+2",
+    sqft: 1200,
+    floors: 3, // 1 = G, 2 = G+1, 3 = G+2, 4 = G+3, 5 = G+4
     packageId: "premium",
   };
 
@@ -212,10 +212,11 @@
       </div>`
     ).join("");
 
-    // Wire per-stop 360° View buttons
+    // Wire per-stop 360° View buttons (use getAttribute since data-open-360 contains a digit after hyphen)
     $$("[data-open-360]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        openPanoModal(Number(btn.dataset.open360));
+        const idx = parseInt(btn.getAttribute("data-open-360"), 10);
+        openPanoModal(Number.isNaN(idx) ? activeRoomIndex : idx, 1);
       });
     });
 
@@ -430,7 +431,7 @@
     function updateCameraFromScroll() {
       ticking = false;
       const vh = window.innerHeight || 800;
-      const focusY = vh * 0.48;
+      const focusY = window.innerWidth <= 900 ? vh * 0.72 : vh * 0.48;
 
       const centers = chapters.map((ch) => {
         const rect = ch.getBoundingClientRect();
@@ -639,25 +640,6 @@
     });
   }
 
-  function renderPanoPackagePills() {
-    const wrap = $("#panoPkgPills");
-    wrap.innerHTML = PACKAGES.map(
-      (p) => `
-      <button type="button" class="pano-pkg-btn ${p.id === activePackageId ? "active" : ""}" data-pano-pkg="${p.id}">
-        ${p.name}
-      </button>`
-    ).join("");
-
-    wrap.querySelectorAll(".pano-pkg-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activePackageId = btn.dataset.panoPkg;
-        updatePackageSelection(false);
-        renderPanoPackagePills();
-        loadPanoRoom();
-      });
-    });
-  }
-
   function openPanoModal(roomIdx, initialDir = 1) {
     stopAutoTour();
     pano.roomIndex = roomIdx;
@@ -674,7 +656,6 @@
     $("#panoModal").classList.add("open");
     document.body.classList.add("modal-open");
 
-    renderPanoPackagePills();
     resizePanoCanvas();
     loadPanoRoom();
     startPanoRenderLoop();
@@ -731,11 +712,11 @@
   }
 
   function loadPanoRoom() {
-    const room = TOUR_SECTIONS[pano.roomIndex] || TOUR_SECTIONS[0];
-    const pkg = getPackage(activePackageId);
+    const targetIdx = pano.roomIndex;
+    const room = TOUR_SECTIONS[targetIdx] || TOUR_SECTIONS[0];
     const src = getRoomPanoImage(room);
 
-    $("#panoEyebrow").textContent = `360° FULL-ROOM PANORAMA · STOP ${room.step} OF 08 · ${pkg.name.toUpperCase()} (${pkg.priceFormatted}/SQFT)`;
+    $("#panoEyebrow").textContent = `360° FULL-ROOM PANORAMA · STOP ${room.step} OF 08`;
     $("#panoTitle").textContent = `${room.name} — ${room.roomTitle}`;
 
     if (pano.imgCache.has(src)) {
@@ -743,11 +724,20 @@
       return;
     }
 
+    // Clear previous room immediately so switching stops never shows a stale panorama
+    pano.seamCanvas = null;
+    const canvas = $("#panoCanvas");
+    if (canvas) {
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#0B0A09";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
     const img = new Image();
     img.onload = () => {
       const strip = buildCylindricalStrip(img);
       pano.imgCache.set(src, strip);
-      if (pano.open) {
+      if (pano.open && pano.roomIndex === targetIdx) {
         pano.seamCanvas = strip;
       }
     };
@@ -1052,24 +1042,38 @@
     const inputEl = $("#calcSqftInput");
     const floorsEl = $("#calcFloors");
 
-    const syncSqft = (val) => {
-      const clamped = Math.max(500, Math.min(20000, Number(val) || 1000));
+    const floorLabel = (count) => (count <= 1 ? "G" : `G+${count - 1}`);
+
+    const syncSqft = (val, updateInput = true) => {
+      const parsed = Number(val);
+      const clamped = Math.max(300, Math.min(20000, isNaN(parsed) || parsed <= 0 ? 300 : parsed));
       calcState.sqft = clamped;
-      rangeEl.value = Math.min(8000, Math.max(800, clamped));
-      inputEl.value = clamped;
+      rangeEl.value = Math.min(5000, Math.max(400, clamped));
+      if (updateInput) inputEl.value = clamped;
       $$(".preset-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.sqft) === clamped));
       updateCalculatorUI();
     };
 
-    rangeEl.addEventListener("input", (e) => syncSqft(e.target.value));
-    inputEl.addEventListener("input", (e) => syncSqft(e.target.value));
+    rangeEl.addEventListener("input", (e) => syncSqft(e.target.value, true));
+    inputEl.addEventListener("input", (e) => {
+      if (e.target.value === "") return;
+      syncSqft(e.target.value, false);
+    });
+    inputEl.addEventListener("blur", (e) => syncSqft(e.target.value, true));
+
     floorsEl.addEventListener("change", (e) => {
-      calcState.floors = e.target.value;
+      calcState.floors = Math.max(1, Number(e.target.value) || 1);
       updateCalculatorUI();
     });
 
     $$(".preset-btn").forEach((btn) => {
-      btn.addEventListener("click", () => syncSqft(btn.dataset.sqft));
+      btn.addEventListener("click", () => {
+        if (btn.dataset.floors) {
+          calcState.floors = Number(btn.dataset.floors);
+          floorsEl.value = String(calcState.floors);
+        }
+        syncSqft(btn.dataset.sqft, true);
+      });
     });
 
     $$(".calc-pkg-option").forEach((btn) => {
@@ -1084,8 +1088,9 @@
 
     $("#calcWhatsAppBtn").addEventListener("click", () => {
       const pkg = getPackage(calcState.packageId);
-      const total = calcState.sqft * pkg.price;
-      const msg = `Hi Dream Doors Constructions, I used your Cost Calculator:\n• Built-up Area: ${calcState.sqft.toLocaleString("en-IN")} sq.ft (${calcState.floors})\n• Package: ${pkg.name} (${pkg.priceFormatted}/sq.ft)\n• Estimated Cost: ${formatINR(total)}\n\nI'd love to discuss my Bengaluru project!`;
+      const totalArea = calcState.sqft * calcState.floors;
+      const total = totalArea * pkg.price;
+      const msg = `Hi Dream Doors Constructions, I used your Cost Calculator:\n• Area per Floor: ${calcState.sqft.toLocaleString("en-IN")} sq.ft\n• Floors: ${calcState.floors} (${floorLabel(calcState.floors)})\n• Total Built-up Area: ${totalArea.toLocaleString("en-IN")} sq.ft\n• Package: ${pkg.name} (${pkg.priceFormatted}/sq.ft)\n• Estimated Cost: ${formatINR(total)}\n\nI'd love to discuss my Bengaluru project!`;
       window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
     });
 
@@ -1094,7 +1099,10 @@
 
   function updateCalculatorUI() {
     const pkg = getPackage(calcState.packageId);
-    const total = calcState.sqft * pkg.price;
+    const floors = Math.max(1, Number(calcState.floors) || 1);
+    const floorTag = floors <= 1 ? "G" : `G+${floors - 1}`;
+    const totalArea = calcState.sqft * floors;
+    const total = totalArea * pkg.price;
     const sumpItem = pkg.sections.miscellaneous.find((m) => m.label.toLowerCase().includes("sump"));
 
     $("#calcSqftDisplay").textContent = `${calcState.sqft.toLocaleString("en-IN")} sq.ft`;
@@ -1102,7 +1110,8 @@
     $("#calcTotalExact").textContent = `Exact Estimate: ${formatINR(total)}`;
     $("#calcResPkg").textContent = pkg.name;
     $("#calcResRate").textContent = `${pkg.priceFormatted} / sq.ft`;
-    $("#calcResArea").textContent = `${calcState.sqft.toLocaleString("en-IN")} sq.ft (${calcState.floors})`;
+    $("#calcResFormula").textContent = `${calcState.sqft.toLocaleString("en-IN")} sq.ft × ${floors} ${floors === 1 ? "Floor" : "Floors"} (${floorTag})`;
+    $("#calcResArea").textContent = `${totalArea.toLocaleString("en-IN")} sq.ft`;
     $("#calcResHeight").textContent = pkg.highlights.floorHeight;
     $("#calcResSump").textContent = sumpItem ? sumpItem.value.split(",")[0] : "Customisable";
   }

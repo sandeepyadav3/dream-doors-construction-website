@@ -70,7 +70,7 @@ const TOUR_SECTIONS = [
     step: "01",
     name: "Structure",
     roomTitle: "The Structural Core",
-    roomCaption: "RCC framed strength, branded steel & M20 concrete, and precision masonry.",
+    roomCaption: "RCC framed strength, branded steel & M20/M25 concrete, and precision masonry.",
     image: "assets/tour-structure.jpg",
     panoImage: "assets/pano-structure.jpg",
     imagesByPackage: {
@@ -305,7 +305,7 @@ const PACKAGES = [
         { label: "Aggregates", value: "20 mm & 40 mm" },
         { label: "Blocks (6\" & 4\")", value: "Standard solid concrete blocks" },
         { label: "Cement", value: "ACC / Dalmia equivalent (43 & 53 grade)" },
-        { label: "RCC design mix", value: "M20 grade" },
+        { label: "RCC design mix", value: "M25 grade" },
         { label: "Floor to floor height", value: "10'6\"" },
       ],
       kitchen: [
@@ -370,7 +370,7 @@ const PACKAGES = [
         { label: "Aggregates", value: "20 mm & 40 mm" },
         { label: "Blocks (6\" & 4\")", value: "Solid concrete blocks" },
         { label: "Cement", value: "Ultratech or equivalent (43 & 53 grade)" },
-        { label: "RCC design mix", value: "M20 grade" },
+        { label: "RCC design mix", value: "M25 grade" },
         { label: "Floor to floor height", value: "10'6\"" },
       ],
       kitchen: [
@@ -435,7 +435,7 @@ const PACKAGES = [
         { label: "Aggregates", value: "20 mm & 40 mm" },
         { label: "Blocks (6\" & 4\")", value: "Solid concrete blocks" },
         { label: "Cement", value: "Ultratech or equivalent (43 & 53 grade)" },
-        { label: "RCC design mix", value: "M20 grade" },
+        { label: "RCC design mix", value: "M25 grade" },
         { label: "Floor to floor height", value: "10'6\"" },
       ],
       kitchen: [
