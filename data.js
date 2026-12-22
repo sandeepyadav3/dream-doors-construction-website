@@ -33,8 +33,9 @@ const SITE_CONFIG = {
 
 // Warranty highlights displayed in the strip below the hero
 const TRUST_STATS = [
-  { value: "10 Years", label: "Structural & Waterproofing Warranty", isPlaceholder: false },
-  { value: "1 Year", label: "AMC Warranty", isPlaceholder: false },
+  { value: "10 Years", label: "Structural Guarantee", isPlaceholder: false },
+  { value: "10 Years", label: "Waterproofing Warranty", isPlaceholder: false },
+  { value: "1 Year", label: "Maintenance Warranty", isPlaceholder: false },
 ];
 
 // Real USPs from Page 2–6 of the brochure
