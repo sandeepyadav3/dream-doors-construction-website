@@ -31,11 +31,10 @@ const SITE_CONFIG = {
   youtubeUrl: "#contact",
 };
 
-// Warranty highlights displayed in the strip below the hero
+// Key company highlights displayed in the dark strip below the hero
 const TRUST_STATS = [
-  { value: "10 Years", label: "Structural Guarantee", isPlaceholder: false },
-  { value: "10 Years", label: "Waterproofing Warranty", isPlaceholder: false },
-  { value: "1 Year", label: "Maintenance Warranty", isPlaceholder: false },
+  { value: "7+", label: "Years of Expertise", isPlaceholder: false },
+  { value: "53+", label: "Homes Delivered", isPlaceholder: false },
 ];
 
 // Core USPs for the "Why Choose DDC" section
