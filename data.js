@@ -31,12 +31,10 @@ const SITE_CONFIG = {
   youtubeUrl: "#contact",
 };
 
-// TODO [PLACEHOLDER]: Confirm real company metrics with your friend before going live
+// Warranty highlights displayed in the strip below the hero
 const TRUST_STATS = [
-  { value: "[XX+]", label: "Homes Delivered", isPlaceholder: true },
-  { value: "[X.X Lakh+]", label: "Sq.ft Built in Bengaluru", isPlaceholder: true },
-  { value: "[XX+]", label: "Years of Experience", isPlaceholder: true },
-  { value: "[XX Yrs]", label: "Structural Warranty", isPlaceholder: true },
+  { value: "10 Years", label: "Structural & Waterproofing Warranty", isPlaceholder: false },
+  { value: "1 Year", label: "AMC Warranty", isPlaceholder: false },
 ];
 
 // Real USPs from Page 2–6 of the brochure

@@ -1138,11 +1138,33 @@
 
   // 8. Forms → Direct WhatsApp Enquiry
   function initForms() {
+    // Global callbacks required by Google reCAPTCHA v2
+    window.onHeroRecaptchaOk = () => {
+      const err = $("#heroRecaptchaError");
+      if (err) err.textContent = "";
+    };
+    window.onHeroRecaptchaExpired = () => {
+      const err = $("#heroRecaptchaError");
+      if (err) err.textContent = "Verification expired. Please check the box again.";
+    };
+
     $("#heroQuoteForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const err = $("#heroRecaptchaError");
+      if (window.grecaptcha && typeof window.grecaptcha.getResponse === "function") {
+        const token = window.grecaptcha.getResponse();
+        if (!token) {
+          if (err) err.textContent = "Please complete the reCAPTCHA verification.";
+          return;
+        }
+      }
+      if (err) err.textContent = "";
       const fd = new FormData(e.target);
-      const msg = `Hi Dream Doors Constructions, I'd like a free construction consultation:\n• Name: ${fd.get("name")}\n• Phone: ${fd.get("phone")}\n• Plot Location: ${fd.get("location") || "Bengaluru"}\n• Plot Size: ${fd.get("plotSize")}\n• Interested Package: ${fd.get("pkg")}`;
+      const msg = `Hi Dream Doors Constructions, I'd like a free construction consultation (Christmas Offer — up to ₹4 Lakhs Off):\n• Name: ${fd.get("name")}\n• Phone: ${fd.get("phone")}\n• Email: ${fd.get("email") || "—"}\n• Plot Location: ${fd.get("location") || "Bengaluru"}\n• Plot Size: ${fd.get("plotSize")}\n• Interested Package: ${fd.get("pkg")}`;
       window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+      if (window.grecaptcha && typeof window.grecaptcha.reset === "function") {
+        window.grecaptcha.reset();
+      }
     });
 
     $("#footerQuoteForm").addEventListener("submit", (e) => {
@@ -1153,9 +1175,61 @@
     });
   }
 
+  // Hero Background Image Slider
+  function initHeroSlider() {
+    const slides = $$("#heroSlides .hero-slide");
+    const dotsWrap = $("#heroSliderDots");
+    if (!slides.length || !dotsWrap) return;
+
+    let current = 0;
+    let timer = null;
+
+    dotsWrap.innerHTML = slides
+      .map(
+        (_, i) =>
+          `<button type="button" class="hero-dot ${i === 0 ? "active" : ""}" data-slide-idx="${i}" aria-label="Show slide ${i + 1}"></button>`
+      )
+      .join("");
+
+    const dots = $$(".hero-dot", dotsWrap);
+
+    function goToSlide(idx) {
+      slides[current].classList.remove("active");
+      dots[current].classList.remove("active");
+      current = (idx + slides.length) % slides.length;
+      slides[current].classList.add("active");
+      dots[current].classList.add("active");
+    }
+
+    function startTimer() {
+      stopTimer();
+      timer = setInterval(() => goToSlide(current + 1), 4500);
+    }
+
+    function stopTimer() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = parseInt(dot.getAttribute("data-slide-idx"), 10);
+        if (!Number.isNaN(idx)) {
+          goToSlide(idx);
+          startTimer();
+        }
+      });
+    });
+
+    startTimer();
+  }
+
   // Boot
   document.addEventListener("DOMContentLoaded", () => {
     initHeader();
+    initHeroSlider();
     renderStatsAndUsps();
     initComparison();
     initCalculator();

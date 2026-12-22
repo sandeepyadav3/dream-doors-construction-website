@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body>
 
@@ -38,69 +39,83 @@
 
   <!-- Hero Section -->
   <section class="hero" id="top">
-    <div class="hero-bg">
-      <img src="assets/hero-villa.jpg" alt="Modern independent home in Bengaluru built with warm teak and glass" />
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-slides" id="heroSlides">
+        <img class="hero-slide active" src="assets/tour-flooring-grandeur.jpg" alt="Modern living room interior in Bengaluru" />
+        <img class="hero-slide" src="assets/hero-villa.jpg" alt="Modern independent home in Bengaluru built with warm teak and glass" loading="lazy" />
+        <img class="hero-slide" src="assets/tour-kitchen-grandeur.jpg" alt="Luxury modular kitchen finish" loading="lazy" />
+        <img class="hero-slide" src="assets/tour-doors-grandeur.jpg" alt="Premium teak doors and warm home interiors" loading="lazy" />
+        <img class="hero-slide" src="assets/tour-bathroom-grandeur.jpg" alt="Designer residential bathroom finish" loading="lazy" />
+      </div>
     </div>
 
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">Turnkey Home Construction · Bengaluru</div>
-        <h1 class="hero-title">Your Dreams,<br />Our Execution.</h1>
-        <p class="hero-subtitle">
-          Find the way to your perfect home. End-to-end residential construction in Bengaluru with transparent per-sq.ft packages starting at <strong>₹1,899/sq.ft</strong>, software visualisation, and customisable raw materials.
-        </p>
-        <div class="hero-pillars">Quality &middot; Trust &middot; Assurance</div>
-        <div class="hero-cta-row">
-          <a href="#compare" class="btn btn-primary">Compare Packages</a>
-          <a href="#calculator" class="btn btn-outline-light">Estimate Your Home Cost</a>
+    <div class="hero-grid">
+      <div class="hero-offer-block">
+        <h1 class="hero-title">Construct Your<br />Dream Home</h1>
+        <p class="hero-tagline">Your Dreams, Our Execution!</p>
+
+        <div class="xmas-ticket" role="region" aria-label="Christmas Offer">
+          <div class="xmas-ticket-top">
+            <span class="xmas-sparkle" aria-hidden="true">&#10052;</span>
+            <span>Christmas Offer</span>
+            <span class="xmas-sparkle" aria-hidden="true">&#10052;</span>
+          </div>
+          <div class="xmas-ticket-body">
+            <span class="xmas-ticket-kicker">Save up to</span>
+            <span class="xmas-ticket-amount">&#8377;4 Lakhs Off</span>
+          </div>
         </div>
+
+        <p class="hero-pkg-line">On Construction Packages</p>
+        <p class="hero-price-line">Starting at <span>&#8377;1,899/sq.ft.</span></p>
+        <p class="hero-limited-badge">Limited Period Offer</p>
       </div>
 
       <div class="hero-card">
-        <h2>Start Your Dream Home</h2>
-        <p>Get a free consultation &amp; custom quote for your Bengaluru plot.</p>
+        <h2>Get in Touch!</h2>
         <form id="heroQuoteForm" class="form-grid">
           <div class="field">
-            <label for="hqName">Your Name *</label>
-            <input id="hqName" name="name" type="text" placeholder="e.g., Karthik Rao" required />
+            <input id="hqName" name="name" type="text" placeholder="Name *" aria-label="Name" required />
           </div>
-          <div class="form-row-2">
-            <div class="field">
-              <label for="hqPhone">Phone / WhatsApp *</label>
-              <input id="hqPhone" name="phone" type="tel" placeholder="+91 98XXX XXXXX" required />
-            </div>
-            <div class="field">
-              <label for="hqArea">Plot Location (Bengaluru)</label>
-              <input id="hqArea" name="location" type="text" placeholder="e.g., Whitefield / HSR" />
-            </div>
+          <div class="field">
+            <input id="hqPhone" name="phone" type="tel" placeholder="Contact No *" aria-label="Contact Number" required />
           </div>
-          <div class="form-row-2">
-            <div class="field">
-              <label for="hqPlot">Plot Size</label>
-              <select id="hqPlot" name="plotSize">
-                <option value="30x40 (1,200 sqft)">30' &times; 40' (1,200 sqft)</option>
-                <option value="30x50 (1,500 sqft)">30' &times; 50' (1,500 sqft)</option>
-                <option value="40x60 (2,400 sqft)">40' &times; 60' (2,400 sqft)</option>
-                <option value="Custom Plot Size">Custom Plot Size</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="hqPackage">Interested Package</label>
-              <select id="hqPackage" name="pkg">
-                <option value="Fundamental (₹1,899/sqft)">Fundamental (₹1,899/sqft)</option>
-                <option value="Superior (₹2,049/sqft)">Superior (₹2,049/sqft)</option>
-                <option value="Premium (₹2,199/sqft)" selected>Premium (₹2,199/sqft)</option>
-                <option value="Grandeur (₹2,349/sqft)">Grandeur (₹2,349/sqft)</option>
-              </select>
-            </div>
+          <div class="field">
+            <input id="hqEmail" name="email" type="email" placeholder="Email *" aria-label="Email" required />
           </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
-            Get Free Estimate via WhatsApp
+          <div class="field">
+            <input id="hqArea" name="location" type="text" placeholder="Your Plot Location in Bengaluru *" aria-label="Plot Location in Bengaluru" required />
+          </div>
+          <div class="field">
+            <select id="hqPlot" name="plotSize" aria-label="Plot Size in Bengaluru">
+              <option value="20x30 (600 sqft)">20' &times; 30' (600 sqft)</option>
+              <option value="30x40 (1,200 sqft)" selected>30' &times; 40' (1,200 sqft)</option>
+              <option value="30x50 (1,500 sqft)">30' &times; 50' (1,500 sqft)</option>
+              <option value="40x60 (2,400 sqft)">40' &times; 60' (2,400 sqft)</option>
+              <option value="Custom Plot Size">Custom Plot Size</option>
+            </select>
+          </div>
+          <div class="field">
+            <select id="hqPackage" name="pkg" aria-label="Interested Package">
+              <option value="Fundamental (₹1,899/sqft)">Fundamental (&#8377;1,899/sqft)</option>
+              <option value="Superior (₹2,049/sqft)">Superior (&#8377;2,049/sqft)</option>
+              <option value="Premium (₹2,199/sqft)" selected>Premium (&#8377;2,199/sqft)</option>
+              <option value="Grandeur (₹2,349/sqft)">Grandeur (&#8377;2,349/sqft)</option>
+            </select>
+          </div>
+          <div class="recaptcha-wrap">
+            <!-- Google official test sitekey for localhost/preview. Replace with your site key from https://www.google.com/recaptcha/admin -->
+            <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-callback="onHeroRecaptchaOk" data-expired-callback="onHeroRecaptchaExpired"></div>
+            <div class="recaptcha-error" id="heroRecaptchaError" role="alert"></div>
+          </div>
+          <button type="submit" class="btn btn-primary hero-submit-btn">
+            Get Instant Quotation
           </button>
-          <div class="form-note">Direct connect with Dream Doors Constructions (+91-9019262316)</div>
         </form>
       </div>
     </div>
+
+    <div class="hero-slider-dots" id="heroSliderDots" role="tablist" aria-label="Background slide controls"></div>
   </section>
 
   <!-- Trust Stats Strip -->

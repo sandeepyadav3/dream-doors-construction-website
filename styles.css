@@ -105,8 +105,10 @@ body.hide-placeholders .placeholder-tag {
   height: var(--nav-height);
   z-index: 100;
   transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
-  background: linear-gradient(180deg, rgba(22, 21, 20, 0.72) 0%, rgba(22, 21, 20, 0) 100%);
-  color: var(--white);
+  background: rgba(250, 247, 242, 0.90);
+  backdrop-filter: blur(12px);
+  color: var(--charcoal);
+  box-shadow: 0 1px 0 rgba(22, 21, 20, 0.06);
 }
 
 .site-header.scrolled {
@@ -136,15 +138,11 @@ body.hide-placeholders .placeholder-tag {
   object-fit: contain;
 }
 
+.brand-logo-light {
+  display: none;
+}
+
 .brand-logo-dark {
-  display: none;
-}
-
-.site-header.scrolled .brand-logo-light {
-  display: none;
-}
-
-.site-header.scrolled .brand-logo-dark {
   display: block;
 }
 
@@ -237,12 +235,13 @@ body.hide-placeholders .placeholder-tag {
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: clamp(600px, 84vh, 760px);
   display: flex;
   align-items: center;
-  padding: calc(var(--nav-height) + 40px) 0 84px;
-  color: var(--white);
+  padding: calc(var(--nav-height) + 28px) 0 56px;
+  color: var(--ink);
   overflow: hidden;
+  background: #ebe2d9;
 }
 
 .hero-bg {
@@ -251,31 +250,63 @@ body.hide-placeholders .placeholder-tag {
   z-index: 0;
 }
 
-.hero-bg img {
+.hero-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.03);
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.1s ease, transform 6s ease-out;
+  will-change: opacity, transform;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1.0);
 }
 
 .hero-bg::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(
-    100deg,
-    rgba(18, 16, 15, 0.86) 0%,
-    rgba(18, 16, 15, 0.62) 48%,
-    rgba(18, 16, 15, 0.45) 100%
+    90deg,
+    rgba(235, 226, 217, 0.97) 0%,
+    rgba(235, 226, 217, 0.90) 22%,
+    rgba(235, 226, 217, 0.36) 39%,
+    rgba(235, 226, 217, 0.04) 58%,
+    rgba(22, 21, 20, 0.12) 100%
   );
 }
 
 .hero-grid {
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 2.6vw, 42px);
   display: grid;
-  grid-template-columns: 1.18fr 0.82fr;
-  gap: 48px;
+  grid-template-columns: minmax(290px, 390px) minmax(320px, 360px);
+  justify-content: space-between;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-offer-block {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
   align-items: center;
 }
 
@@ -299,60 +330,217 @@ body.hide-placeholders .placeholder-tag {
 }
 
 .hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
-  line-height: 1.06;
-  font-weight: 700;
-  margin: 0 0 18px;
-  letter-spacing: -0.02em;
-}
-
-.hero-subtitle {
-  font-size: clamp(1.05rem, 1.5vw, 1.24rem);
-  color: rgba(255, 255, 255, 0.86);
-  max-width: 560px;
-  margin: 0 0 28px;
-}
-
-.hero-pillars {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 6px;
-  font-size: 0.78rem;
-  letter-spacing: 0.22em;
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 3.6vw, 3.05rem);
+  line-height: 1.08;
+  font-weight: 800;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
-  margin-bottom: 32px;
-  background: rgba(255, 255, 255, 0.05);
+  color: #1f1e1c;
+  margin: 0 0 10px;
+  letter-spacing: -0.015em;
 }
 
-.hero-cta-row {
+.hero-tagline {
+  font-size: clamp(0.86rem, 1.15vw, 0.98rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1f1e1c;
+  margin: 0 0 26px;
+}
+
+/* Original DDC Christmas Offer Ticket Badge */
+.xmas-ticket {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(22, 21, 20, 0.18), 0 0 0 1px rgba(232, 77, 28, 0.18);
+  transition: transform 0.25s ease;
+}
+
+.xmas-ticket:hover {
+  transform: translateY(-2px);
+}
+
+.xmas-ticket-top {
+  background: var(--charcoal);
+  color: #f6e7d4;
+  padding: 9px 16px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.22);
 }
 
+.xmas-sparkle {
+  color: var(--terracotta);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.xmas-ticket-body {
+  position: relative;
+  background: linear-gradient(135deg, #e84d1c 0%, #c83d14 100%);
+  color: #ffffff;
+  padding: 16px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Ticket punch cutouts on left and right edges */
+.xmas-ticket-body::before,
+.xmas-ticket-body::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ebe2d9;
+}
+
+.xmas-ticket-body::before {
+  left: -8px;
+}
+
+.xmas-ticket-body::after {
+  right: -8px;
+}
+
+.xmas-ticket-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  opacity: 0.9;
+}
+
+.xmas-ticket-amount {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.7vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.hero-pkg-line {
+  font-size: 0.96rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1f1e1c;
+  margin: 0 0 4px;
+}
+
+.hero-price-line {
+  font-size: 0.98rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #1f1e1c;
+  margin: 0 0 14px;
+}
+
+.hero-price-line span {
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  color: #8f6349;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.hero-limited-badge {
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #c83d2c;
+  margin: 0;
+}
+
+/* Slider pagination dots */
+.hero-slider-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hero-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: width 0.25s ease, border-radius 0.25s ease, background 0.25s ease;
+}
+
+.hero-dot.active {
+  width: 24px;
+  border-radius: 999px;
+  background: var(--terracotta);
+}
+
+/* Right Frosted Quote Form Card */
 .hero-card {
-  background: rgba(250, 247, 242, 0.97);
+  background: rgba(244, 239, 233, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--ink);
-  border-radius: var(--radius-lg);
-  padding: 30px;
-  box-shadow: var(--shadow-strong);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 18px;
+  padding: 26px 24px 24px;
+  box-shadow: 0 18px 42px rgba(22, 21, 20, 0.16);
 }
 
 .hero-card h2 {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  color: #1f1e1c;
+  margin: 0 0 16px;
 }
 
-.hero-card p {
-  font-size: 0.88rem;
-  color: var(--muted);
-  margin: 0 0 20px;
+.hero-card .form-grid {
+  gap: 10px;
+}
+
+.hero-card .field input,
+.hero-card .field select {
+  padding: 10px 13px;
+  border-radius: 7px;
+  border: 1px solid rgba(22, 21, 20, 0.08);
+  background: #ffffff;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.hero-submit-btn {
+  width: 100%;
+  margin-top: 6px;
+  border-radius: 7px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  padding: 12px 16px;
 }
 
 .form-grid {
@@ -404,25 +592,26 @@ body.hide-placeholders .placeholder-tag {
 }
 
 /* ==========================================================================
-   Trust Stats Bar
+   Warranty Highlights Strip (replaces old stats bar)
    ========================================================================== */
 .stats-strip {
   background: var(--charcoal);
   color: var(--white);
-  padding: 32px 0;
+  padding: 28px 0;
   border-top: 3px solid var(--terracotta);
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  justify-content: center;
   gap: 24px;
 }
 
 .stat-item {
   text-align: center;
-  padding: 8px 12px;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .stat-item:last-child {
@@ -2637,5 +2826,81 @@ input[type="range"] {
 @media (min-width: 901px) {
   .tour-hud-caption {
     display: none;
+  }
+}
+
+
+/* Responsive adjustments for new reference-style hero & 2-col warranty bar */
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+    padding: calc(var(--nav-height) + 28px) 0 48px;
+  }
+
+  .hero-bg::after {
+    background: linear-gradient(
+      180deg,
+      rgba(235, 226, 217, 0.94) 0%,
+      rgba(235, 226, 217, 0.86) 52%,
+      rgba(235, 226, 217, 0.78) 100%
+    );
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    justify-content: center;
+  }
+
+  .hero-card {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 12px 10px;
+  }
+
+  .stat-item:last-child {
+    border-bottom: none;
+  }
+}
+
+
+/* Google reCAPTCHA v2 container inside hero card */
+.recaptcha-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.recaptcha-wrap .g-recaptcha {
+  transform: scale(0.92);
+  transform-origin: center top;
+  margin-bottom: -6px;
+}
+
+.recaptcha-error {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #b91c1c;
+  min-height: 16px;
+  text-align: center;
+  margin-top: 4px;
+}
+
+@media (max-width: 380px) {
+  .recaptcha-wrap .g-recaptcha {
+    transform: scale(0.82);
+    margin-bottom: -14px;
   }
 }
