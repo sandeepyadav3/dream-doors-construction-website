@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaApiLoad&render=explicit" async defer></script>
 </head>
 <body>
 
@@ -136,7 +136,7 @@
           </div>
           <div class="recaptcha-wrap">
             <!-- Google official test sitekey for localhost/preview. Replace with your site key from https://www.google.com/recaptcha/admin -->
-            <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-callback="onHeroRecaptchaOk" data-expired-callback="onHeroRecaptchaExpired"></div>
+            <div class="g-recaptcha-slot" id="heroRecaptchaSlot"></div>
             <div class="recaptcha-error" id="heroRecaptchaError" role="alert"></div>
           </div>
           <button type="submit" class="btn btn-primary hero-submit-btn">
@@ -184,9 +184,9 @@
       <div class="section-header">
         <div class="eyebrow">Custom Specification Matrix</div>
         <h2 class="section-title">Compare Any Packages Side by Side</h2>
-        <!-- <p class="section-lead">
+        <p class="section-lead">
           Select the packages you want to compare, then expand any category below to inspect specifications side by side across all selected packages.
-        </p> -->
+        </p>
       </div>
 
       <div class="compare-toolbar">
@@ -385,6 +385,10 @@
             <label for="fqMessage">Project Requirements</label>
             <textarea id="fqMessage" name="message" rows="3" placeholder="Plot dimensions, number of floors, preferred package..."></textarea>
           </div>
+          <div class="recaptcha-wrap">
+            <div class="g-recaptcha-slot" id="footerRecaptchaSlot"></div>
+            <div class="recaptcha-error" id="footerRecaptchaError" role="alert"></div>
+          </div>
           <button type="submit" class="btn btn-primary" style="width:100%;">
             Send Enquiry via WhatsApp
           </button>
@@ -416,6 +420,86 @@
       </div>
     </div>
   </footer>
+
+    <!-- Rotating Lead Capture Popup Modal (3s after load, then every 60s) -->
+  <div class="lead-popup-backdrop" id="leadPopupModal" role="dialog" aria-modal="true" aria-labelledby="leadPopupTitle" hidden>
+    <div class="lead-popup-dialog">
+      <button type="button" class="lead-popup-close" id="leadPopupClose" aria-label="Close popup">&times;</button>
+
+      <!-- Popup Form A: Get in Touch! -->
+      <div class="lead-popup-panel" id="popupPanelTouch">
+        <div class="lead-popup-badge">Christmas Offer &middot; Up to &#8377;4 Lakhs Off</div>
+        <h2 id="leadPopupTitle">Get in Touch!</h2>
+        <p class="lead-popup-sub">Share your plot details for an instant turnkey quotation.</p>
+        <form id="popupTouchForm" class="form-grid">
+          <div class="field">
+            <input name="name" type="text" placeholder="Name *" aria-label="Name" required />
+          </div>
+          <div class="field">
+            <input name="phone" type="tel" placeholder="Contact No *" aria-label="Contact Number" required />
+          </div>
+          <div class="field">
+            <input name="email" type="email" placeholder="Email *" aria-label="Email" required />
+          </div>
+          <div class="field">
+            <input name="location" type="text" placeholder="Your Plot Location in Bengaluru *" aria-label="Plot Location in Bengaluru" required />
+          </div>
+          <div class="field">
+            <input name="plotSize" type="text" placeholder="Plot Size (e.g., 30x40 / 1,200 sqft)" aria-label="Plot Size in Bengaluru" />
+          </div>
+          <div class="field">
+            <select name="pkg" aria-label="Interested Package">
+              <option value="Fundamental (₹1,899/sqft)">Fundamental (&#8377;1,899/sqft)</option>
+              <option value="Superior (₹2,099/sqft)">Superior (&#8377;2,099/sqft)</option>
+              <option value="Premium (₹2,249/sqft)" selected>Premium (&#8377;2,249/sqft)</option>
+              <option value="Grandeur (₹2,399/sqft)">Grandeur (&#8377;2,399/sqft)</option>
+            </select>
+          </div>
+          <div class="recaptcha-wrap">
+            <div class="g-recaptcha-slot" id="popupTouchRecaptchaSlot"></div>
+            <div class="recaptcha-error" id="popupTouchRecaptchaError" role="alert"></div>
+          </div>
+          <button type="submit" class="btn btn-primary hero-submit-btn">
+            Get Instant Quotation
+          </button>
+        </form>
+      </div>
+
+      <!-- Popup Form B: Request a Callback -->
+      <div class="lead-popup-panel" id="popupPanelCallback" hidden>
+        <div class="lead-popup-badge">Free Consultation</div>
+        <h2 id="leadPopupCallbackTitle">Request a Callback</h2>
+        <p class="lead-popup-sub">Talk directly with Dream Doors Constructions in Bengaluru.</p>
+        <form id="popupCallbackForm" class="form-grid">
+          <div class="field">
+            <label>Full Name *</label>
+            <input name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label>Phone Number *</label>
+              <input name="phone" type="tel" placeholder="+91 98XXX XXXXX" required />
+            </div>
+            <div class="field">
+              <label>Plot Location</label>
+              <input name="location" type="text" placeholder="e.g., Yelahanka, Bengaluru" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Project Requirements</label>
+            <textarea name="message" rows="3" placeholder="Plot dimensions, number of floors, preferred package..."></textarea>
+          </div>
+          <div class="recaptcha-wrap">
+            <div class="g-recaptcha-slot" id="popupCallbackRecaptchaSlot"></div>
+            <div class="recaptcha-error" id="popupCallbackRecaptchaError" role="alert"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Send Enquiry via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Floating WhatsApp CTA -->
   <a class="whatsapp-fab" id="whatsappFab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">

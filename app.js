@@ -1218,43 +1218,150 @@
     `;
   }
 
-  // 8. Forms → Direct WhatsApp Enquiry
-  function initForms() {
-    // Global callbacks required by Google reCAPTCHA v2
-    window.onHeroRecaptchaOk = () => {
-      const err = $("#heroRecaptchaError");
-      if (err) err.textContent = "";
-    };
-    window.onHeroRecaptchaExpired = () => {
-      const err = $("#heroRecaptchaError");
-      if (err) err.textContent = "Verification expired. Please check the box again.";
-    };
+  // 8. Forms & Explicit Multi-Widget Google reCAPTCHA v2 Manager
+  const RECAPTCHA_SITEKEY = "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI";
+  const recaptchaWidgets = {}; // slotId -> widgetId
 
-    $("#heroQuoteForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const err = $("#heroRecaptchaError");
-      if (window.grecaptcha && typeof window.grecaptcha.getResponse === "function") {
-        const token = window.grecaptcha.getResponse();
-        if (!token) {
-          if (err) err.textContent = "Please complete the reCAPTCHA verification.";
-          return;
-        }
+  function renderRecaptchaSlot(slotId, errorId) {
+    const el = document.getElementById(slotId);
+    if (!el || recaptchaWidgets[slotId] !== undefined) return;
+    if (!window.grecaptcha || typeof window.grecaptcha.render !== "function") return;
+    try {
+      recaptchaWidgets[slotId] = window.grecaptcha.render(el, {
+        sitekey: RECAPTCHA_SITEKEY,
+        callback: () => {
+          const err = document.getElementById(errorId);
+          if (err) err.textContent = "";
+        },
+        "expired-callback": () => {
+          const err = document.getElementById(errorId);
+          if (err) err.textContent = "Verification expired. Please check the box again.";
+        },
+      });
+    } catch (_) {
+      // Ignore if already rendered
+    }
+  }
+
+  function renderAllRecaptchas() {
+    renderRecaptchaSlot("heroRecaptchaSlot", "heroRecaptchaError");
+    renderRecaptchaSlot("footerRecaptchaSlot", "footerRecaptchaError");
+    renderRecaptchaSlot("popupTouchRecaptchaSlot", "popupTouchRecaptchaError");
+    renderRecaptchaSlot("popupCallbackRecaptchaSlot", "popupCallbackRecaptchaError");
+  }
+
+  window.onRecaptchaApiLoad = () => {
+    renderAllRecaptchas();
+  };
+
+  function verifyRecaptchaSlot(slotId, errorId) {
+    const err = document.getElementById(errorId);
+    const widgetId = recaptchaWidgets[slotId];
+    if (window.grecaptcha && widgetId !== undefined && typeof window.grecaptcha.getResponse === "function") {
+      const token = window.grecaptcha.getResponse(widgetId);
+      if (!token) {
+        if (err) err.textContent = "Please complete the reCAPTCHA verification.";
+        return false;
       }
-      if (err) err.textContent = "";
+    }
+    if (err) err.textContent = "";
+    return true;
+  }
+
+  function resetRecaptchaSlot(slotId) {
+    const widgetId = recaptchaWidgets[slotId];
+    if (window.grecaptcha && widgetId !== undefined && typeof window.grecaptcha.reset === "function") {
+      window.grecaptcha.reset(widgetId);
+    }
+  }
+
+  function bindTouchForm(formId, slotId, errorId, onSuccess) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!verifyRecaptchaSlot(slotId, errorId)) return;
       const fd = new FormData(e.target);
       const msg = `Hi Dream Doors Constructions, I'd like a free construction consultation (Christmas Offer — up to ₹4 Lakhs Off):\n• Name: ${fd.get("name")}\n• Phone: ${fd.get("phone")}\n• Email: ${fd.get("email") || "—"}\n• Plot Location: ${fd.get("location") || "Bengaluru"}\n• Plot Size: ${fd.get("plotSize") || "Not specified"}\n• Interested Package: ${fd.get("pkg")}`;
       window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
-      if (window.grecaptcha && typeof window.grecaptcha.reset === "function") {
-        window.grecaptcha.reset();
-      }
+      resetRecaptchaSlot(slotId);
+      if (typeof onSuccess === "function") onSuccess();
     });
+  }
 
-    $("#footerQuoteForm").addEventListener("submit", (e) => {
+  function bindCallbackForm(formId, slotId, errorId, onSuccess) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!verifyRecaptchaSlot(slotId, errorId)) return;
       const fd = new FormData(e.target);
       const msg = `Hi Dream Doors Constructions, I'd like to request a callback:\n• Name: ${fd.get("name")}\n• Phone: ${fd.get("phone")}\n• Plot Location: ${fd.get("location") || "Bengaluru"}\n• Requirements: ${fd.get("message") || "Turnkey home construction"}`;
       window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+      resetRecaptchaSlot(slotId);
+      if (typeof onSuccess === "function") onSuccess();
     });
+  }
+
+  function initLeadPopup() {
+    const modal = $("#leadPopupModal");
+    const closeBtn = $("#leadPopupClose");
+    const panelTouch = $("#popupPanelTouch");
+    const panelCallback = $("#popupPanelCallback");
+    if (!modal || !panelTouch || !panelCallback) return;
+
+    let nextFormType = "touch"; // alternates: "touch" -> "callback" -> "touch"
+    let timer = null;
+
+    function schedulePopup(delayMs) {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (modal.hidden) openPopup();
+      }, delayMs);
+    }
+
+    function openPopup() {
+      const showTouch = nextFormType === "touch";
+      panelTouch.hidden = !showTouch;
+      panelCallback.hidden = showTouch;
+      modal.setAttribute("aria-labelledby", showTouch ? "leadPopupTitle" : "leadPopupCallbackTitle");
+      modal.hidden = false;
+      document.body.classList.add("popup-open");
+      // Ensure reCAPTCHA widget inside the visible popup panel is rendered
+      renderRecaptchaSlot(
+        showTouch ? "popupTouchRecaptchaSlot" : "popupCallbackRecaptchaSlot",
+        showTouch ? "popupTouchRecaptchaError" : "popupCallbackRecaptchaError"
+      );
+      nextFormType = showTouch ? "callback" : "touch";
+    }
+
+    function closePopup() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.classList.remove("popup-open");
+      schedulePopup(30000); // re-show 30 seconds after closing
+    }
+
+    if (closeBtn) closeBtn.addEventListener("click", closePopup);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closePopup();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) closePopup();
+    });
+
+    bindTouchForm("popupTouchForm", "popupTouchRecaptchaSlot", "popupTouchRecaptchaError", closePopup);
+    bindCallbackForm("popupCallbackForm", "popupCallbackRecaptchaSlot", "popupCallbackRecaptchaError", closePopup);
+
+    // First show: 3 seconds after landing on the page
+    schedulePopup(3000);
+  }
+
+  function initForms() {
+    bindTouchForm("heroQuoteForm", "heroRecaptchaSlot", "heroRecaptchaError");
+    bindCallbackForm("footerQuoteForm", "footerRecaptchaSlot", "footerRecaptchaError");
+    initLeadPopup();
+    renderAllRecaptchas();
   }
 
   // Hero Background Image Slider

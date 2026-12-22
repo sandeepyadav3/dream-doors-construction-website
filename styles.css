@@ -3274,3 +3274,128 @@ input[type="range"] {
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   Rotating Lead Capture Popup Modal
+   ========================================================================== */
+body.popup-open {
+  overflow: hidden;
+}
+
+.lead-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(16, 14, 13, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: popupFadeIn 0.25s ease;
+}
+
+.lead-popup-backdrop[hidden] {
+  display: none;
+}
+
+.lead-popup-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  background: #faf7f2;
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 26px 24px 22px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(232, 77, 28, 0.22);
+  animation: popupSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lead-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 21, 20, 0.12);
+  background: #ffffff;
+  color: var(--charcoal);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lead-popup-close:hover {
+  background: var(--charcoal);
+  color: #ffffff;
+}
+
+.lead-popup-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(232, 77, 28, 0.12);
+  color: var(--terracotta);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.lead-popup-panel h2 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  margin: 0 0 4px;
+  color: var(--charcoal);
+}
+
+.lead-popup-sub {
+  font-size: 0.86rem;
+  color: #5b554f;
+  margin: 0 0 14px;
+}
+
+.lead-popup-panel .form-grid {
+  gap: 10px;
+}
+
+.lead-popup-panel .field input,
+.lead-popup-panel .field select,
+.lead-popup-panel .field textarea {
+  padding: 10px 12px;
+  font-size: 0.86rem;
+}
+
+.recaptcha-wrap .g-recaptcha-slot {
+  transform: scale(0.92);
+  transform-origin: center top;
+  margin-bottom: -6px;
+}
+
+@media (max-width: 380px) {
+  .recaptcha-wrap .g-recaptcha-slot {
+    transform: scale(0.82);
+    margin-bottom: -14px;
+  }
+}
+
+@keyframes popupFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popupSlideUp {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
