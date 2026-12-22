@@ -146,14 +146,90 @@
       </div>`
     ).join("");
 
-    $("#uspGrid").innerHTML = COMPANY_USPS.map(
-      (u) => `
-      <article class="why-ddc-card">
-        <div class="why-ddc-icon" aria-hidden="true">${svgIcon(u.icon)}</div>
-        <h3>${u.title}</h3>
-        <p>${u.description}</p>
-      </article>`
-    ).join("");
+    const uspStage = $("#uspGrid");
+    const dotsWrap = $("#whySliderDots");
+    const prevBtn = $("#whyPrevBtn");
+    const nextBtn = $("#whyNextBtn");
+    if (uspStage) {
+      let activeIdx = 0;
+      const total = COMPANY_USPS.length;
+
+      uspStage.innerHTML = COMPANY_USPS.map(
+        (u, idx) => `
+        <article class="why-ddc-card" data-usp-idx="${idx}" tabindex="0">
+          <div class="why-ddc-num">0${idx + 1}</div>
+          <div class="why-ddc-icon" aria-hidden="true">${svgIcon(u.icon)}</div>
+          <h3>${u.title}</h3>
+          <p>${u.description}</p>
+        </article>`
+      ).join("");
+
+      const cards = $$(".why-ddc-card", uspStage);
+
+      if (dotsWrap) {
+        dotsWrap.innerHTML = COMPANY_USPS.map(
+          (_, idx) =>
+            `<button type="button" class="why-dot${idx === 0 ? " active" : ""}" data-usp-dot="${idx}" aria-label="Show highlight ${idx + 1}"></button>`
+        ).join("");
+      }
+      const dots = dotsWrap ? $$(".why-dot", dotsWrap) : [];
+
+      function updateSlider(nextIdx) {
+        activeIdx = ((nextIdx % total) + total) % total;
+        cards.forEach((card, i) => {
+          card.classList.remove("is-active", "is-prev", "is-next");
+          const diff = (i - activeIdx + total) % total;
+          if (diff === 0) card.classList.add("is-active");
+          else if (diff === 1) card.classList.add("is-next");
+          else card.classList.add("is-prev");
+        });
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === activeIdx));
+      }
+
+      cards.forEach((card, i) => {
+        card.addEventListener("click", () => {
+          if (i !== activeIdx) {
+            updateSlider(i);
+            restartTimer();
+          }
+        });
+      });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener("click", () => {
+          updateSlider(i);
+          restartTimer();
+        });
+      });
+
+      if (prevBtn) prevBtn.addEventListener("click", () => { updateSlider(activeIdx - 1); restartTimer(); });
+      if (nextBtn) nextBtn.addEventListener("click", () => { updateSlider(activeIdx + 1); restartTimer(); });
+
+      // Touch swipe support
+      let touchStartX = 0;
+      uspStage.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      uspStage.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          updateSlider(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+          restartTimer();
+        }
+      }, { passive: true });
+
+      let timer = null;
+      function restartTimer() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => updateSlider(activeIdx + 1), 5200);
+      }
+      const wrapEl = $("#whySliderWrap");
+      if (wrapEl) {
+        wrapEl.addEventListener("mouseenter", () => { if (timer) clearInterval(timer); });
+        wrapEl.addEventListener("mouseleave", restartTimer);
+      }
+
+      updateSlider(0);
+      restartTimer();
+    }
   }
 
   // ==========================================================================
