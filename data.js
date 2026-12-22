@@ -335,8 +335,8 @@ const PACKAGES = [
   {
     id: "superior",
     name: "Superior",
-    price: 2049,
-    priceFormatted: "₹2,049",
+    price: 2099,
+    priceFormatted: "₹2,099",
     badge: "Balanced Value",
     tagline: "A well-planned, quality construction package that ensures strength, durability and affordability for your dream home.",
     highlights: {
@@ -400,8 +400,8 @@ const PACKAGES = [
   {
     id: "premium",
     name: "Premium",
-    price: 2199,
-    priceFormatted: "₹2,199",
+    price: 2249,
+    priceFormatted: "₹2,249",
     badge: "Most Popular",
     tagline: "A refined construction package with upgraded materials and finishes, built for those who want their home to stand apart.",
     highlights: {
@@ -465,8 +465,8 @@ const PACKAGES = [
   {
     id: "grandeur",
     name: "Grandeur",
-    price: 2349,
-    priceFormatted: "₹2,349",
+    price: 2399,
+    priceFormatted: "₹2,399",
     badge: "Signature Luxury",
     tagline: "Our finest construction package — premium materials and meticulous detailing, for a home built without compromise.",
     highlights: {
@@ -744,7 +744,7 @@ const TESTIMONIALS = [
 const FAQS = [
   {
     q: "What are the construction package rates offered by Dream Doors Constructions?",
-    a: "We offer four transparent turnkey packages: Fundamental at ₹1,899/sq.ft, Superior at ₹2,049/sq.ft, Premium at ₹2,199/sq.ft, and Grandeur at ₹2,349/sq.ft. Every package uses RCC framed structure with M20 grade concrete and clearly listed material allowances.",
+    a: "We offer four transparent turnkey packages: Fundamental at ₹1,899/sq.ft, Superior at ₹2,099/sq.ft, Premium at ₹2,249/sq.ft, and Grandeur at ₹2,399/sq.ft. Fundamental uses M20 grade concrete, while Superior, Premium, and Grandeur use M25 grade concrete with clearly listed material allowances.",
   },
   {
     q: "Can I customise raw materials or upgrade specific items within a package?",
