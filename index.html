@@ -22,11 +22,9 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Primary">
         <a href="#compare">Packages</a>
-        <a href="#packages">3D Tour</a>
         <a href="#projects">Our Work</a>
         <a href="#calculator">Cost Calculator</a>
         <a href="#brands">Brands</a>
-        <a href="#process">How It Works</a>
         <a href="#faqs">FAQs</a>
       </nav>
 
@@ -53,7 +51,7 @@
         </p>
         <div class="hero-pillars">Quality &middot; Trust &middot; Assurance</div>
         <div class="hero-cta-row">
-          <a href="#packages" class="btn btn-primary">Take the 3D Package Tour</a>
+          <a href="#compare" class="btn btn-primary">Compare Packages</a>
           <a href="#calculator" class="btn btn-outline-light">Estimate Your Home Cost</a>
         </div>
       </div>
@@ -156,146 +154,9 @@
   </section>
 
   
-  <!-- ========================================================================
-       SIGNATURE SECTION: 3D Walkthrough-Style Package Tour + 360° Room Views
-       ======================================================================== -->
-  <section id="packages" aria-label="Interactive 3D Home Construction Package Tour">
-    <div class="tour-intro">
-      <div class="container">
-        <div class="tour-header-row">
-          <div class="section-header">
-            <div class="eyebrow">3D Walkthrough &amp; 360° Package Tour</div>
-            <h2 class="section-title">Walk Through Every Room Before You Build</h2>
-            <p class="section-lead">
-              Scroll to glide room-to-room, switch packages to see real finish upgrades from <strong>Fundamental</strong> to <strong>Grandeur</strong>, or click <strong>360° View</strong> on any stop to look around the room.
-            </p>
-          </div>
-          <a href="#compare" class="btn btn-outline-light">Compare Packages &uarr;</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sticky Package Selector Bar -->
-    <div class="package-bar-wrap">
-      <div class="container package-bar">
-        <div class="package-tabs" id="packageTabs" role="tablist" aria-label="Construction Packages"></div>
-        <div class="package-bar-right">
-          <button type="button" class="tour-restart-btn" id="tourRestartBtn" title="Jump back to Stop 01">
-            &#8634; Start Over
-          </button>
-          <div class="tour-room-badge" id="tourRoomBadge">
-            Walkthrough: <strong id="activeRoomLabel">01 / 08 · Structure</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Brochure 5-Column Package Quick Summary -->
-    <div class="pkg-summary-strip">
-      <div class="container">
-        <p class="pkg-summary-tagline" id="pkgSummaryTagline"></p>
-      </div>
-    </div>
-
-    <!-- 3D Scroll-Driven Architectural Walkthrough Stage -->
-    <div class="tour-stage-wrapper" id="tourStageWrapper">
-      <div class="tour-sticky-bg" id="tourStickyBg">
-        <!-- 3D Camera Rig with Dolly-Zoom Layers -->
-        <div class="tour-3d-rig" id="tour3dRig">
-          <div id="tourBgStack"></div>
-        </div>
-        <div class="tour-bg-scrim"></div>
-
-        <!-- Tier Visualisation Indicator -->
-        <div class="tier-visual-badge" id="tierVisualBadge">
-          <span class="tier-visual-dot"></span>
-          <span id="tierVisualText">Fundamental Tier Visuals</span>
-        </div>
-
-        <!-- Matterport-Style Pulsing Floor/Doorway Puck + Quick 360° Left/Right Arrows -->
-        <div class="tour-hotspot-cluster" id="tourHotspotCluster">
-          <button type="button" class="tour-hotspot-puck" id="tourHotspotPuck" aria-label="Step into next room">
-            <span class="puck-ring" aria-hidden="true"></span>
-            <span class="puck-label" id="puckLabel">Walk into Kitchen &rarr;</span>
-          </button>
-          <div class="tour-hotspot-360-bar" role="group" aria-label="Explore this room in 360 degrees">
-            <button type="button" class="hotspot-arrow-btn" id="hotspotPanLeft" title="Look left in 360°" aria-label="Look left in 360 degrees">&lsaquo;</button>
-            <button type="button" class="hotspot-360-label" id="hotspotOpen360" title="Open full 360° room view">&#8635; 360&deg; View</button>
-            <button type="button" class="hotspot-arrow-btn" id="hotspotPanRight" title="Look right in 360°" aria-label="Look right in 360 degrees">&rsaquo;</button>
-          </div>
-        </div>
-
-        <!-- Right-side HUD: Room Info + Interactive Mini-Floorplan + Controls -->
-        <div class="tour-hud">
-          <div class="tour-hud-caption">
-            <span class="tour-hud-step" id="hudStep">ROOM 01 OF 08</span>
-            <h3 class="tour-hud-title" id="hudTitle">The Structural Core</h3>
-            <p class="tour-hud-desc" id="hudDesc"></p>
-          </div>
-
-          <!-- Interactive SVG Architectural Mini-Floorplan -->
-          <div class="tour-floorplan-card" aria-label="Interactive Home Floorplan">
-            <div class="floorplan-header">
-              <span>Interactive Floorplan</span>
-              <span style="color: var(--terracotta);">3D Tour</span>
-            </div>
-            <svg class="floorplan-svg" viewBox="0 0 240 156" xmlns="http://www.w3.org/2000/svg">
-              <rect x="10" y="10" width="220" height="136" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
-
-              <rect class="fp-room" data-fp-room="bathroom" x="14" y="14" width="66" height="58" rx="3" />
-              <text class="fp-label" x="47" y="46" text-anchor="middle">05 BATH</text>
-
-              <rect class="fp-room" data-fp-room="paint" x="84" y="14" width="54" height="44" rx="3" />
-              <text class="fp-label" x="111" y="39" text-anchor="middle">06 PAINT</text>
-
-              <rect class="fp-room" data-fp-room="kitchen" x="142" y="14" width="84" height="58" rx="3" />
-              <text class="fp-label" x="184" y="46" text-anchor="middle">02 KITCHEN</text>
-
-              <rect class="fp-room" data-fp-room="electrical" x="84" y="62" width="54" height="42" rx="3" />
-              <text class="fp-label" x="111" y="86" text-anchor="middle">04 ELEC</text>
-
-              <rect class="fp-room" data-fp-room="flooring" x="142" y="76" width="84" height="36" rx="3" />
-              <text class="fp-label" x="184" y="97" text-anchor="middle">07 FLOOR</text>
-
-              <rect class="fp-room active" data-fp-room="structure" x="14" y="76" width="66" height="66" rx="3" />
-              <text class="fp-label" x="47" y="112" text-anchor="middle">01 STRUCT</text>
-
-              <rect class="fp-room" data-fp-room="doorsWindows" x="84" y="108" width="68" height="34" rx="3" />
-              <text class="fp-label" x="118" y="128" text-anchor="middle">03 DOORS</text>
-
-              <rect class="fp-room" data-fp-room="miscellaneous" x="156" y="116" width="70" height="26" rx="3" />
-              <text class="fp-label" x="191" y="132" text-anchor="middle">08 EXT</text>
-
-              <path d="M42 122 L175 45 L112 126 L105 78 L48 45 L96 45 L162 98 L204 128"
-                    fill="none" stroke="rgba(232,77,28,0.35)" stroke-width="1.2" stroke-dasharray="3 3" pointer-events="none" />
-
-              <g class="fp-camera-group" id="fpCameraMarker" transform="translate(42, 122) rotate(-40)">
-                <polygon points="0,0 18,-10 18,10" fill="rgba(232,77,28,0.42)" />
-                <circle cx="0" cy="0" r="5" fill="#E84D1C" stroke="#FFFFFF" stroke-width="1.8" />
-              </g>
-            </svg>
-          </div>
-
-        </div>
-
-        <!-- Centered Bottom Walkthrough Dock (clear of bottom-right WhatsApp button) -->
-        <div class="tour-controls-dock">
-          <div class="tour-controls-bar" role="group" aria-label="Walkthrough navigation">
-            <button type="button" class="tour-ctrl-btn" id="tourPrevBtn">&larr; Prev</button>
-            <button type="button" class="tour-ctrl-btn pano-btn" id="tourHud360Btn">&#8635; 360&deg; View</button>
-            <button type="button" class="tour-ctrl-btn primary" id="tourAutoBtn">&#9654; Auto-Tour</button>
-            <button type="button" class="tour-ctrl-btn" id="tourNextBtn">Next &rarr;</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Scrolling Room Specification Chapters -->
-      <div class="container tour-chapters" id="tourChapters"></div>
-    </div>
-  </section>
 
   <!-- ========================================================================
-       BUMPED UP: Our Work & Homeowner Stories right after the 3D Tour
+       Our Work & Homeowner Stories
        ======================================================================== -->
   <section class="section" id="projects">
     <div class="container">
@@ -435,22 +296,9 @@
     </div>
   </section>
 
-  <!-- How It Works / Process -->
-  <section class="section section-dark" id="process">
-    <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">How We Build</div>
-        <h2 class="section-title">From Plot to Keys in Six Clear Steps</h2>
-        <p class="section-lead">
-          A structured, transparent journey with software visualisation and timely site updates throughout.
-        </p>
-      </div>
-      <div class="process-grid" id="processGrid"></div>
-    </div>
-  </section>
 
   <!-- FAQs -->
-  <section class="section" id="faqs">
+  <section class="section section-alt" id="faqs">
     <div class="container">
       <div class="section-header center">
         <div class="eyebrow">Common Questions</div>
@@ -513,11 +361,9 @@
         </div>
         <div class="footer-links">
           <a href="#compare">Packages</a>
-          <a href="#packages">3D Package Tour</a>
           <a href="#projects">Our Work</a>
           <a href="#calculator">Cost Calculator</a>
           <a href="#brands">Brands</a>
-          <a href="#process">How It Works</a>
           <a href="#faqs">FAQs</a>
           <a href="#contact">Contact</a>
         </div>
@@ -528,41 +374,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Interactive Full-Screen 360° Panoramic Room Viewer Modal -->
-  <div class="pano-modal" id="panoModal" role="dialog" aria-modal="true" aria-labelledby="panoTitle">
-    <div class="pano-topbar">
-      <div class="pano-room-info">
-        <span class="pano-eyebrow" id="panoEyebrow">360&deg; INTERACTIVE VIEW &middot; STOP 01</span>
-        <h3 class="pano-title" id="panoTitle">The Structural Core</h3>
-      </div>
-
-
-      <div class="pano-pkg-pills" id="panoPkgPills" aria-label="Switch package tier inside 360 view"></div>
-
-      <button type="button" class="pano-close-btn" id="panoCloseBtn">&times; Exit 360&deg;</button>
-    </div>
-
-    <div class="pano-compass" aria-hidden="true">
-      <span id="panoCompassDir">NORTH</span>
-      <span>&middot;</span>
-      <span class="pano-compass-deg" id="panoCompassDeg">0&deg;</span>
-    </div>
-
-    <div class="pano-canvas-wrap" id="panoCanvasWrap">
-      <canvas id="panoCanvas"></canvas>
-      <div class="pano-drag-hint" id="panoDragHint">&#8596; Drag or swipe to look around 360&deg; &middot; Scroll to zoom</div>
-    </div>
-
-    <div class="pano-dock" role="group" aria-label="360 viewer controls">
-      <button type="button" class="pano-dock-btn" id="panoPrevStop">&larr; Prev Stop</button>
-      <button type="button" class="pano-dock-btn active" id="panoAutoSpin">&#8635; Auto-Spin</button>
-      <button type="button" class="pano-dock-btn" id="panoZoomOut">&minus; Zoom</button>
-      <button type="button" class="pano-dock-btn" id="panoZoomIn">+ Zoom</button>
-      <button type="button" class="pano-dock-btn" id="panoResetBtn">Reset</button>
-      <button type="button" class="pano-dock-btn" id="panoNextStop">Next Stop &rarr;</button>
-    </div>
-  </div>
 
   <!-- Floating WhatsApp CTA -->
   <a class="whatsapp-fab" id="whatsappFab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">

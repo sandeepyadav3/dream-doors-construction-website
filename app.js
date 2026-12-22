@@ -1050,15 +1050,6 @@
       </div>`
     ).join("");
 
-    $("#processGrid").innerHTML = PROCESS_STEPS.map(
-      (p) => `
-      <article class="process-card">
-        <div class="process-step">${p.step}</div>
-        <h3>${p.title}</h3>
-        <p>${p.description}</p>
-      </article>`
-    ).join("");
-
     $("#portfolioGrid").innerHTML = PORTFOLIO_PROJECTS.map(
       (proj) => `
       <article class="project-card">
@@ -1166,8 +1157,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     initHeader();
     renderStatsAndUsps();
-    renderPackageTourShell();
-    initPanoModal();
     initComparison();
     initCalculator();
     renderSupportingSections();
