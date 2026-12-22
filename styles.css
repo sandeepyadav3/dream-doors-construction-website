@@ -3416,3 +3416,307 @@ body.popup-open {
   from { opacity: 0; transform: translateY(16px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+
+/* ==========================================================================
+   Theme Toggle Button & Full Architectural Dark Mode
+   ========================================================================== */
+.theme-toggle-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 21, 20, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--charcoal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 0;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-btn svg {
+  display: block;
+}
+
+.theme-toggle-btn .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f4f6f5;
+}
+
+[data-theme="dark"] .theme-toggle-btn:hover {
+  border-color: #52d1a6;
+  color: #52d1a6;
+}
+
+[data-theme="dark"] .theme-toggle-btn .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle-btn .icon-sun {
+  display: block;
+}
+
+/* Dark Theme Surface & Typography Tokens */
+[data-theme="dark"] {
+  --terracotta: #27856A;
+  --terracotta-dark: #1E6B55;
+  --terracotta-soft: rgba(39, 133, 106, 0.22);
+  --charcoal: #0B0D0C;
+  --charcoal-mid: #151918;
+  --ink: #F1F4F3;
+  --muted: #A6B0AC;
+  --cream: #111413;
+  --cream-deep: #191E1C;
+  --border: rgba(255, 255, 255, 0.11);
+  --white: #181C1B;
+  --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --shadow-strong: 0 24px 64px rgba(0, 0, 0, 0.58);
+  color-scheme: dark;
+}
+
+[data-theme="dark"] body {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* Header & Logo Switch in Dark Mode */
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .site-header.scrolled {
+  background: rgba(14, 17, 16, 0.9);
+  color: #f1f4f3;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .brand-logo-dark {
+  display: none;
+}
+
+[data-theme="dark"] .brand-logo-light {
+  display: block;
+}
+
+[data-theme="dark"] .nav-links a:hover {
+  color: #52d1a6;
+}
+
+[data-theme="dark"] .nav-links.open {
+  background: #141817;
+  color: #f1f4f3;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .mobile-menu-btn {
+  color: #f1f4f3;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Buttons & Dark Sections keep crisp pure-white text */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .pkg-compare-head,
+[data-theme="dark"] .pkg-compare-price,
+[data-theme="dark"] .stats-strip,
+[data-theme="dark"] .stat-value,
+[data-theme="dark"] .section-dark,
+[data-theme="dark"] .site-footer,
+[data-theme="dark"] .calc-result,
+[data-theme="dark"] .faq-item.open .faq-icon,
+[data-theme="dark"] .why-slider-nav:hover {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .eyebrow {
+  color: #52d1a6;
+}
+
+[data-theme="dark"] .eyebrow::before {
+  background: #52d1a6;
+}
+
+/* Hero Section in Dark Mode */
+[data-theme="dark"] .hero {
+  background: #101312;
+  color: #f1f4f3;
+}
+
+[data-theme="dark"] .hero-bg::after {
+  background: linear-gradient(
+    90deg,
+    rgba(13, 16, 15, 0.96) 0%,
+    rgba(13, 16, 15, 0.90) 24%,
+    rgba(13, 16, 15, 0.42) 42%,
+    rgba(13, 16, 15, 0.12) 64%,
+    rgba(13, 16, 15, 0.24) 100%
+  );
+}
+
+@media (max-width: 900px) {
+  [data-theme="dark"] .hero-bg::after {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 16, 15, 0.94) 0%,
+      rgba(13, 16, 15, 0.88) 54%,
+      rgba(13, 16, 15, 0.82) 100%
+    );
+  }
+}
+
+[data-theme="dark"] .hero-title,
+[data-theme="dark"] .hero-tagline,
+[data-theme="dark"] .hero-pkg-line,
+[data-theme="dark"] .hero-price-line {
+  color: #f5f7f6;
+}
+
+[data-theme="dark"] .hero-price-line span,
+[data-theme="dark"] .hero-limited-badge {
+  color: #52d1a6;
+}
+
+[data-theme="dark"] .xmas-ticket {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(82, 209, 166, 0.28);
+}
+
+[data-theme="dark"] .xmas-ticket-body::before,
+[data-theme="dark"] .xmas-ticket-body::after {
+  background: #111413;
+}
+
+[data-theme="dark"] .hero-warranty-item {
+  background: rgba(24, 29, 27, 0.86);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .hero-warranty-icon {
+  background: rgba(82, 209, 166, 0.16);
+  color: #52d1a6;
+}
+
+[data-theme="dark"] .hero-warranty-text strong {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .hero-warranty-text span {
+  color: #b4beb9;
+}
+
+/* Frosted Hero Form Card & Inputs */
+[data-theme="dark"] .hero-card {
+  background: rgba(20, 24, 23, 0.86);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .hero-card h2 {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .hero-card .field input,
+[data-theme="dark"] .hero-card .field select,
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field select,
+[data-theme="dark"] .field textarea {
+  background: #111514;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f1f4f3;
+}
+
+[data-theme="dark"] .field input::placeholder,
+[data-theme="dark"] .field textarea::placeholder {
+  color: #7f8a85;
+}
+
+/* Why Choose DDC Slider Controls in Dark Mode */
+[data-theme="dark"] .why-slider-nav {
+  background: #1b201e;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f1f4f3;
+}
+
+[data-theme="dark"] .why-dot {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Trusted Material Partner Strip — keep crisp light logo pills so dark brand marks stay legible */
+[data-theme="dark"] .brands-strip {
+  background: #141817;
+}
+
+[data-theme="dark"] .brand-logo-box {
+  background: #f4f6f5;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+/* Package Comparison Cards & Calculator */
+[data-theme="dark"] .pkg-compare-head {
+  background: #0e1211;
+}
+
+[data-theme="dark"] .pkg-picker-pill.active,
+[data-theme="dark"] .preset-btn.active {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .calc-pkg-option {
+  background: #131716;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f1f4f3;
+}
+
+[data-theme="dark"] .calc-pkg-option.active {
+  background: rgba(39, 133, 106, 0.22);
+  border-color: #52d1a6;
+}
+
+/* Rotating Lead Popup Modal in Dark Mode */
+[data-theme="dark"] .lead-popup-dialog {
+  background: #171b1a;
+  color: #f1f4f3;
+  border-color: rgba(82, 209, 166, 0.28);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72);
+}
+
+[data-theme="dark"] .lead-popup-panel h2 {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .lead-popup-sub {
+  color: #a6b0ac;
+}
+
+[data-theme="dark"] .lead-popup-badge {
+  background: rgba(82, 209, 166, 0.16);
+  color: #52d1a6;
+}
+
+[data-theme="dark"] .lead-popup-close {
+  background: #232927;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f1f4f3;
+}
+
+[data-theme="dark"] .lead-popup-close:hover {
+  background: #27856A;
+  border-color: #27856A;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .recaptcha-error {
+  color: #f87171;
+}

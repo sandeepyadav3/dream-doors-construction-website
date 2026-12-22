@@ -1233,6 +1233,7 @@
     try {
       recaptchaWidgets[slotId] = window.grecaptcha.render(el, {
         sitekey: RECAPTCHA_SITEKEY,
+        theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
         callback: () => {
           const err = document.getElementById(errorId);
           if (err) err.textContent = "";
@@ -1419,8 +1420,38 @@
     startTimer();
   }
 
+  // Dark / Light Theme Toggle (persists in localStorage)
+  function initThemeToggle() {
+    const btn = $("#themeToggleBtn");
+    if (!btn) return;
+
+    function syncButtonLabel() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      btn.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+      btn.setAttribute("aria-pressed", String(isDark));
+    }
+
+    btn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      if (next === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      try {
+        localStorage.setItem("ddc-theme", next);
+      } catch (_) {}
+      syncButtonLabel();
+    });
+
+    syncButtonLabel();
+  }
+
   // Boot
   document.addEventListener("DOMContentLoaded", () => {
+    initThemeToggle();
     initHeader();
     initHeroSlider();
     renderStatsAndUsps();
