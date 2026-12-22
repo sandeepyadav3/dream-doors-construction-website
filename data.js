@@ -626,12 +626,12 @@ const MATERIAL_BRANDS = [
     logoUrl: "assets/brands/ashirwad.svg",
     fallbackLogo: "assets/brands/ashirwad.svg",
   },
-  {
-    name: "Polycab",
-    category: "Fireproof Wires",
-    logoUrl: "assets/brands/polycab.svg",
-    fallbackLogo: "assets/brands/polycab.svg",
-  },
+  // {
+  //   name: "Polycab",
+  //   category: "Fireproof Wires",
+  //   logoUrl: "assets/brands/polycab.svg",
+  //   fallbackLogo: "assets/brands/polycab.svg",
+  // },
   {
     name: "Anchor by Panasonic",
     category: "Switches & Wiring",
