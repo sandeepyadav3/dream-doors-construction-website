@@ -38,27 +38,25 @@ const TRUST_STATS = [
   { value: "1 Year", label: "Maintenance Warranty", isPlaceholder: false },
 ];
 
-// Real USPs from Page 2–6 of the brochure
+// Core USPs for the "Why Choose DDC" section
 const COMPANY_USPS = [
   {
-    title: "Experienced In-House Team",
-    description: "Experienced and well-trained engineers and on-site workers managing every milestone with precision.",
-    icon: "helmet",
+    title: "100% In-House Execution – No Subcontracting",
+    description:
+      "From the first design concept to the final handover, every stage is managed by our dedicated in-house team, ensuring complete control, consistent quality and a seamless construction experience.",
+    icon: "inhouse",
   },
   {
-    title: "Software Visualisation & Updates",
-    description: "Software visualisation before execution and timely intimation on site progress at every stage.",
-    icon: "blueprint",
+    title: "Complete Transparency, Zero Surprises",
+    description:
+      "Your trust is our priority. With clear communication, transparent processes and regular project updates, we keep you informed and involved at every stage of construction. No hidden surprises, just complete accountability.",
+    icon: "transparency",
   },
   {
-    title: "Complete Transparency",
-    description: "Clear per-sq.ft packages, brand-named specifications, and customisable options for raw materials.",
-    icon: "eye",
-  },
-  {
-    title: "Quality Materials & On-Time Delivery",
-    description: "Built on trust and delivered with quality — lasting structures backed by expert craftsmanship.",
-    icon: "shield",
+    title: "470+ Unique Quality Checks",
+    description:
+      "Experience quality assurance at every stage, with 470+ unique quality checks. Track your project and monitor construction progress with complete confidence.",
+    icon: "quality",
   },
 ];
 

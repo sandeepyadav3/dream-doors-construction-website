@@ -91,6 +91,9 @@
       blueprint: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,
       eye: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
       shield: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+      inhouse: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M12 13a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/><path d="M8.5 19c.4-2 1.8-3.2 3.5-3.2s3.1 1.2 3.5 3.2"/></svg>`,
+      transparency: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><circle cx="11.5" cy="14.5" r="2.75"/><path d="m15.5 18.5-2-2"/><path d="M8 9h2"/></svg>`,
+      quality: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-3.5 7-9V5.5L12 3 5 5.5V13c0 5.5 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/></svg>`,
     };
     return icons[name] || icons.shield;
   }
@@ -145,8 +148,8 @@
 
     $("#uspGrid").innerHTML = COMPANY_USPS.map(
       (u) => `
-      <article class="usp-card">
-        <div class="usp-icon">${svgIcon(u.icon)}</div>
+      <article class="why-ddc-card">
+        <div class="why-ddc-icon" aria-hidden="true">${svgIcon(u.icon)}</div>
         <h3>${u.title}</h3>
         <p>${u.description}</p>
       </article>`

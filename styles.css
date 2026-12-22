@@ -3053,3 +3053,100 @@ input[type="range"] {
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   Why Choose DDC — Clean 3-Column USP Section
+   ========================================================================== */
+.why-ddc-section {
+  padding: 76px 0;
+  background: var(--cream);
+}
+
+.why-ddc-header {
+  margin-bottom: 44px;
+}
+
+.why-ddc-header .section-title {
+  margin-bottom: 12px;
+}
+
+.why-ddc-accent {
+  display: inline-block;
+  width: 56px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--terracotta);
+}
+
+.why-ddc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.why-ddc-card {
+  position: relative;
+  text-align: center;
+  padding: 36px 28px 34px;
+  border-radius: 18px;
+  background: var(--white);
+  border: 1px solid rgba(22, 21, 20, 0.08);
+  box-shadow: 0 8px 26px rgba(22, 21, 20, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.why-ddc-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 77, 28, 0.35);
+  box-shadow: 0 16px 38px rgba(22, 21, 20, 0.09);
+}
+
+.why-ddc-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 22px;
+  border-radius: 18px;
+  background: rgba(232, 77, 28, 0.09);
+  color: var(--terracotta);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.why-ddc-card:hover .why-ddc-icon {
+  background: var(--terracotta);
+  color: var(--white);
+}
+
+.why-ddc-card h3 {
+  font-family: var(--font-sans);
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--charcoal);
+  margin: 0 0 12px;
+}
+
+.why-ddc-card p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #544e48;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .why-ddc-section {
+    padding: 58px 0;
+  }
+
+  .why-ddc-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .why-ddc-card {
+    padding: 28px 22px;
+  }
+}
