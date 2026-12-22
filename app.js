@@ -1223,7 +1223,7 @@
   }
 
   // 8. Forms & Explicit Multi-Widget Google reCAPTCHA v2 Manager
-  const RECAPTCHA_SITEKEY = "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI";
+  const RECAPTCHA_SITEKEY = "6Lcngk4uAAAAACwvQLv4MImXYgNCPIX8z4v_PBjJ";
   const recaptchaWidgets = {}; // slotId -> widgetId
 
   function renderRecaptchaSlot(slotId, errorId) {
