@@ -131,7 +131,8 @@
 
   // 2. Render Stats & USPs
   function renderStatsAndUsps() {
-    $("#statsGrid").innerHTML = TRUST_STATS.map(
+    const statsEl = $("#statsGrid");
+    if (statsEl) statsEl.innerHTML = TRUST_STATS.map(
       (s) => `
       <div class="stat-item">
         <div class="stat-value">${s.value}</div>
@@ -1160,7 +1161,7 @@
       }
       if (err) err.textContent = "";
       const fd = new FormData(e.target);
-      const msg = `Hi Dream Doors Constructions, I'd like a free construction consultation (Christmas Offer — up to ₹4 Lakhs Off):\n• Name: ${fd.get("name")}\n• Phone: ${fd.get("phone")}\n• Email: ${fd.get("email") || "—"}\n• Plot Location: ${fd.get("location") || "Bengaluru"}\n• Plot Size: ${fd.get("plotSize")}\n• Interested Package: ${fd.get("pkg")}`;
+      const msg = `Hi Dream Doors Constructions, I'd like a free construction consultation (Christmas Offer — up to ₹4 Lakhs Off):\n• Name: ${fd.get("name")}\n• Phone: ${fd.get("phone")}\n• Email: ${fd.get("email") || "—"}\n• Plot Location: ${fd.get("location") || "Bengaluru"}\n• Plot Size: ${fd.get("plotSize") || "Not specified"}\n• Interested Package: ${fd.get("pkg")}`;
       window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
       if (window.grecaptcha && typeof window.grecaptcha.reset === "function") {
         window.grecaptcha.reset();

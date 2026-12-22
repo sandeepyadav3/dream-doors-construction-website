@@ -69,6 +69,32 @@
         <p class="hero-pkg-line">On Construction Packages</p>
         <p class="hero-price-line">Starting at <span>&#8377;1,899/sq.ft.</span></p>
         <p class="hero-limited-badge">Limited Period Offer</p>
+
+        <div class="hero-warranties" aria-label="Warranty highlights">
+          <div class="hero-warranty-item">
+            <span class="hero-warranty-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <div class="hero-warranty-text">
+              <strong>10 Years</strong>
+              <span>Structural &amp; Waterproofing Warranty</span>
+            </div>
+          </div>
+          <div class="hero-warranty-item">
+            <span class="hero-warranty-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </span>
+            <div class="hero-warranty-text">
+              <strong>1 Year</strong>
+              <span>AMC Warranty</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="hero-card">
@@ -87,13 +113,7 @@
             <input id="hqArea" name="location" type="text" placeholder="Your Plot Location in Bengaluru *" aria-label="Plot Location in Bengaluru" required />
           </div>
           <div class="field">
-            <select id="hqPlot" name="plotSize" aria-label="Plot Size in Bengaluru">
-              <option value="20x30 (600 sqft)">20' &times; 30' (600 sqft)</option>
-              <option value="30x40 (1,200 sqft)" selected>30' &times; 40' (1,200 sqft)</option>
-              <option value="30x50 (1,500 sqft)">30' &times; 50' (1,500 sqft)</option>
-              <option value="40x60 (2,400 sqft)">40' &times; 60' (2,400 sqft)</option>
-              <option value="Custom Plot Size">Custom Plot Size</option>
-            </select>
+            <input id="hqPlot" name="plotSize" type="text" placeholder="Plot Size (e.g., 30x40 / 1,200 sqft)" aria-label="Plot Size in Bengaluru" />
           </div>
           <div class="field">
             <select id="hqPackage" name="pkg" aria-label="Interested Package">
@@ -116,13 +136,6 @@
     </div>
 
     <div class="hero-slider-dots" id="heroSliderDots" role="tablist" aria-label="Background slide controls"></div>
-  </section>
-
-  <!-- Trust Stats Strip -->
-  <section class="stats-strip" aria-label="Company highlights">
-    <div class="container">
-      <div class="stats-grid" id="statsGrid"></div>
-    </div>
   </section>
 
   <!-- Why Dream Doors Constructions -->
