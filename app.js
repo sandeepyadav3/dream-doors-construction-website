@@ -1034,22 +1034,24 @@
 
   // 7. Brands, Process, Portfolio, Testimonials, FAQs, Contact
   function renderSupportingSections() {
-    $("#brandsGrid").innerHTML = MATERIAL_BRANDS.map(
-      (b) => `
-      <div class="brand-tile">
-        <div class="brand-logo-box">
-          <img src="${b.logoUrl}"
-               alt="${b.name} logo"
-               loading="lazy"
-               referrerpolicy="no-referrer"
-               onerror="this.onerror=null; this.src='${b.fallbackLogo}';" />
-        </div>
-        <div class="brand-tile-meta">
-          <div class="brand-tile-name">${b.name}</div>
-          <div class="brand-tile-cat">${b.category}</div>
-        </div>
-      </div>`
-    ).join("");
+    const renderBrandTiles = (isDuplicate) =>
+      MATERIAL_BRANDS.map(
+        (b) => `
+        <div class="brand-tile"${isDuplicate ? ' aria-hidden="true"' : ""}>
+          <div class="brand-logo-box">
+            <img src="${b.logoUrl}"
+                 alt="${isDuplicate ? "" : b.name + " logo"}"
+                 loading="lazy"
+                 referrerpolicy="no-referrer"
+                 onerror="this.onerror=null; this.src='${b.fallbackLogo}';" />
+          </div>
+          <div class="brand-tile-meta">
+            <div class="brand-tile-name">${b.name}</div>
+            <div class="brand-tile-cat">${b.category}</div>
+          </div>
+        </div>`
+      ).join("");
+    $("#brandsGrid").innerHTML = renderBrandTiles(false) + renderBrandTiles(true);
 
     $("#portfolioGrid").innerHTML = PORTFOLIO_PROJECTS.map(
       (proj) => `

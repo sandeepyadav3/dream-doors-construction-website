@@ -2963,3 +2963,91 @@ input[type="range"] {
   color: #4f4a45;
   margin-top: 2px;
 }
+
+
+/* ==========================================================================
+   Trusted Material Partner — Sliding Logo Marquee
+   ========================================================================== */
+.brands-strip {
+  padding: 52px 0 56px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.brands-heading-wrap {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.brands-heading {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  margin: 0;
+}
+
+.brands-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.brands-track {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  width: max-content;
+  padding: 8px 0 12px;
+  animation: brandMarquee 42s linear infinite;
+  will-change: transform;
+}
+
+.brands-marquee:hover .brands-track,
+.brands-marquee:focus-within .brands-track {
+  animation-play-state: paused;
+}
+
+.brands-track .brand-tile {
+  flex: 0 0 185px;
+  width: 185px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.brands-track .brand-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(232, 77, 28, 0.35);
+  box-shadow: 0 10px 24px rgba(22, 21, 20, 0.08);
+}
+
+@keyframes brandMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brands-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    padding-inline: 20px;
+  }
+  .brands-track .brand-tile[aria-hidden="true"] {
+    display: none;
+  }
+}
