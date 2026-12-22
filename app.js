@@ -1168,7 +1168,11 @@
       <div class="faq-item ${idx === 0 ? "open" : ""}">
         <button type="button" class="faq-btn" aria-expanded="${idx === 0}">
           <span>${item.q}</span>
-          <span class="faq-icon" aria-hidden="true">+</span>
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </span>
         </button>
         <div class="faq-answer" style="${idx === 0 ? "max-height: 300px;" : ""}">
           <div class="faq-answer-inner">${item.a}</div>

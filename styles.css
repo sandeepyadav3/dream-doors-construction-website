@@ -2536,15 +2536,23 @@ input[type="range"] {
 
 .faq-icon {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
   border-radius: 50%;
   background: var(--cream-deep);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--terracotta);
-  font-size: 1.1rem;
-  transition: transform 0.25s ease;
+  line-height: 0;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.faq-icon svg {
+  display: block;
+  width: 14px;
+  height: 14px;
 }
 
 .faq-item.open .faq-icon {
@@ -3318,26 +3326,35 @@ body.popup-open {
 
 .lead-popup-close {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 34px;
-  height: 34px;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(22, 21, 20, 0.12);
+  border: 1px solid rgba(22, 21, 20, 0.14);
   background: #ffffff;
   color: var(--charcoal);
-  font-size: 1.4rem;
-  line-height: 1;
-  display: inline-flex;
+  line-height: 0;
+  display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  box-shadow: 0 2px 8px rgba(22, 21, 20, 0.08);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lead-popup-close svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
 .lead-popup-close:hover {
   background: var(--charcoal);
+  border-color: var(--charcoal);
   color: #ffffff;
+  transform: scale(1.05);
 }
 
 .lead-popup-badge {
