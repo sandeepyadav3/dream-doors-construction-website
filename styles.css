@@ -4123,3 +4123,241 @@ body {
     height: 385px;
   }
 }
+
+
+/* ==========================================================================
+   Mobile Hero Photo Window — Compact Offer + Open Gap for Sliding Houses
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hero-visual-stage {
+    padding: 22px 16px 42px;
+  }
+
+  /* Soft top & bottom fade with a crystal-clear middle window for the sliding houses */
+  .hero-visual-stage .hero-bg::after {
+    background: linear-gradient(
+      180deg,
+      rgba(235, 226, 217, 0.90) 0%,
+      rgba(235, 226, 217, 0.72) 34%,
+      rgba(235, 226, 217, 0.06) 52%,
+      rgba(235, 226, 217, 0.06) 72%,
+      rgba(22, 21, 20, 0.42) 100%
+    );
+  }
+
+  [data-theme="dark"] .hero-visual-stage .hero-bg::after {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 16, 15, 0.90) 0%,
+      rgba(13, 16, 15, 0.70) 34%,
+      rgba(13, 16, 15, 0.08) 52%,
+      rgba(13, 16, 15, 0.08) 72%,
+      rgba(13, 16, 15, 0.62) 100%
+    );
+  }
+
+  .hero-kicker-pill {
+    padding: 4px 10px;
+    font-size: 0.64rem;
+    margin-bottom: 10px;
+  }
+
+  .hero-offer-block .hero-title {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+  }
+
+  .hero-offer-block .hero-tagline {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  /* Compact offer card on mobile */
+  .ddc-offer-card {
+    max-width: 320px;
+    padding: 11px 14px 12px;
+    border-radius: 13px;
+  }
+
+  .ddc-offer-head {
+    margin-bottom: 6px;
+  }
+
+  .ddc-offer-tag {
+    padding: 3px 8px;
+    font-size: 0.63rem;
+  }
+
+  .ddc-offer-limited {
+    font-size: 0.62rem;
+  }
+
+  .ddc-offer-amount {
+    font-size: 1.42rem;
+    margin-bottom: 3px;
+  }
+
+  .ddc-offer-sub {
+    font-size: 0.76rem;
+    gap: 5px;
+  }
+
+  /* Generous open gap between the offer card and warranty strip so sliding houses show clearly */
+  .hero-warranties {
+    margin-top: 135px;
+    gap: 6px;
+  }
+
+  .hero-warranty-item {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  [data-theme="dark"] .hero-warranty-item {
+    background: rgba(20, 25, 23, 0.90);
+  }
+}
+
+
+/* Desktop (>900px): let .hero-bg and .hero-slider-dots anchor full-bleed to .hero instead of .hero-grid */
+@media (min-width: 901px) {
+  .hero-grid {
+    position: static;
+  }
+
+  .hero-offer-block,
+  .hero-card {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+
+/* ==========================================================================
+   Final Desktop Edge-Alignment & Mobile Compact Hero Polish
+   ========================================================================== */
+@media (min-width: 901px) {
+  .hero-grid {
+    position: static;
+    width: 100%;
+    max-width: none;
+    padding: 0 clamp(20px, 2.5vw, 44px);
+    grid-template-columns: minmax(300px, 410px) minmax(320px, 360px);
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-offer-block .hero-title {
+    font-size: 1.54rem;
+    line-height: 1.1;
+    margin-bottom: 5px;
+  }
+
+  .hero-offer-block .hero-tagline {
+    font-size: 0.78rem;
+    margin-bottom: 10px;
+  }
+
+  .ddc-offer-card {
+    max-width: 280px;
+    padding: 9px 12px 10px;
+    border-radius: 12px;
+  }
+
+  .ddc-offer-head {
+    margin-bottom: 4px;
+  }
+
+  .ddc-offer-tag {
+    padding: 2px 7px;
+    font-size: 0.58rem;
+  }
+
+  .ddc-offer-limited {
+    font-size: 0.58rem;
+  }
+
+  .ddc-offer-amount {
+    font-size: 1.24rem;
+    margin-bottom: 2px;
+  }
+
+  .ddc-offer-sub {
+    font-size: 0.7rem;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-offer-block .hero-title {
+    font-size: 1.42rem;
+  }
+}
+
+
+/* ==========================================================================
+   Logo Size Increase, Desktop Hero Sweet-Spot Margins & Compact Mobile Warranties
+   ========================================================================== */
+:root {
+  --nav-height: 82px;
+}
+
+.brand-logo {
+  height: 58px;
+}
+
+.footer-brand img {
+  height: 66px;
+}
+
+@media (min-width: 901px) {
+  .hero-grid {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0 clamp(32px, 6.5vw, 132px);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-warranties {
+    max-width: 310px;
+    gap: 5px;
+    margin-top: 145px;
+  }
+
+  .hero-warranty-item {
+    padding: 7px 4px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+
+  .hero-warranty-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+
+  .hero-warranty-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .hero-warranty-text strong {
+    font-size: 0.72rem;
+  }
+
+  .hero-warranty-text span {
+    font-size: 0.56rem;
+    line-height: 1.15;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-logo {
+    height: 44px;
+  }
+}
