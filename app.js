@@ -115,19 +115,15 @@
       menuBtn.setAttribute("aria-expanded", String(open));
     });
 
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    // Close mobile menu when clicking/tapping anywhere outside it or pressing Escape
     const closeMobileMenu = () => {
       if (!navLinks.classList.contains("open")) return;
       navLinks.classList.remove("open");
       menuBtn.setAttribute("aria-expanded", "false");
     };
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMobileMenu);
+    });
 
     document.addEventListener("click", (e) => {
       if (!navLinks.classList.contains("open")) return;
@@ -1241,7 +1237,7 @@
   }
 
   // 8. Forms & Explicit Multi-Widget Google reCAPTCHA v2 Manager
-  const RECAPTCHA_SITEKEY = "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI";
+  const RECAPTCHA_SITEKEY = "6Lcrhk4uAAAAAB2IjjL9A9rIvQivDrQSTDSMgW4f";
   const recaptchaWidgets = {}; // slotId -> widgetId
 
   function renderRecaptchaSlot(slotId, errorId) {
