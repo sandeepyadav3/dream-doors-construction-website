@@ -297,7 +297,7 @@ body.hide-placeholders .placeholder-tag {
   margin: 0 auto;
   padding: 0 clamp(18px, 2.6vw, 42px);
   display: grid;
-  grid-template-columns: minmax(290px, 390px) minmax(320px, 360px);
+  grid-template-columns: minmax(310px, 430px) minmax(320px, 360px);
   justify-content: space-between;
   gap: 32px;
   align-items: center;
@@ -3725,10 +3725,6 @@ body.popup-open {
 /* ==========================================================================
    Editorial Hero Left Block & Bespoke DDC Offer Card (Light + Dark)
    ========================================================================== */
-.hero-grid {
-  grid-template-columns: minmax(310px, 430px) minmax(320px, 360px);
-}
-
 .hero-offer-block {
   text-align: left;
   align-items: flex-start;
@@ -3922,4 +3918,90 @@ body.popup-open {
 
 [data-theme="dark"] .hero-tagline-lead {
   color: #f7f9f8;
+}
+
+
+/* ==========================================================================
+   Mobile Hero Stacking & Viewport Overflow Guard
+   ========================================================================== */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+    padding: calc(var(--nav-height) + 24px) 0 54px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 16px;
+    gap: 24px;
+    justify-content: stretch;
+  }
+
+  .hero-offer-block {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-offer-block .hero-tagline {
+    max-width: 100%;
+  }
+
+  .ddc-offer-card {
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .hero-warranties {
+    width: 100%;
+    max-width: 100%;
+    gap: 6px;
+  }
+
+  .hero-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 22px 18px 20px;
+  }
+
+  .recaptcha-wrap {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .hero-slider-dots {
+    bottom: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-offer-block .hero-title {
+    font-size: 1.95rem;
+  }
+
+  .hero-warranty-item {
+    padding: 8px 4px;
+  }
+
+  .hero-warranty-text strong {
+    font-size: 0.76rem;
+  }
+
+  .hero-warranty-text span {
+    font-size: 0.6rem;
+  }
+
+  .recaptcha-wrap .g-recaptcha-slot {
+    transform: scale(0.84);
+    margin-bottom: -12px;
+  }
 }
