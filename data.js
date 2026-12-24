@@ -17,15 +17,15 @@ const SITE_CONFIG = {
   phoneDisplay: "+91-9019262316",
   phoneHref: "+919019262316",
   whatsappNumber: "919019262316",
-  email: "dreamdoor76@gmail.com",
+  email: "support@dreamdoorsconstructions.in",
   website: "www.dreamdoorsconstructions.com",
 
   // Set to false when presenting a clean preview without "[Draft Placeholder]" badges
   showPlaceholderBadges: true,
 
-  // TODO [PLACEHOLDER]: Replace with real office address, hours, and social links
-  officeAddress: "[PLACEHOLDER: Office Address, e.g., Indiranagar / HSR Layout, Bengaluru 560XXX]",
-  officeHours: "[PLACEHOLDER: Mon – Sat, 9:30 AM – 6:30 PM]",
+  // Real office details (update social links when ready)
+  officeAddress: "Phase 3, Vidhana Soudha Layout, 21, 4th Floor, Sashank Amogha Rd, Agrahara, Bengaluru, Karnataka 560064",
+  officeHours: "Mon – Sun, 9:00 AM – 6:00 PM",
   instagramUrl: "#contact",
   facebookUrl: "#contact",
   youtubeUrl: "#contact",
