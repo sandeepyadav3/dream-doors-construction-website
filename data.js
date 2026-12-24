@@ -720,21 +720,41 @@ const PORTFOLIO_PROJECTS = [
 ];
 
 // TODO [PLACEHOLDER]: Replace with real homeowner testimonials
+// Homeowner Stories: 1 featured video story + 2 review cards using realistic home photos
+// To connect your real testimonial video: upload it to YouTube (Public or Unlisted),
+// copy the video ID from the URL (e.g., https://youtu.be/ABC123 -> "ABC123"),
+// and paste it into youtubeId below.
 const TESTIMONIALS = [
   {
-    quote: "[PLACEHOLDER: Add a genuine client quote about transparency, site updates, and on-time handover in Bengaluru.]",
-    author: "[Homeowner Name]",
-    meta: "[30×40 G+2 · Location, Bengaluru]",
+    type: "video",
+    youtubeId: "", // TODO: Paste your YouTube video ID here (e.g., "dQw4w9WgXcQ")
+    location: "Bengaluru",
+    pkg: "PREMIUM",
+    floors: "G+2",
+    author: "Featured Homeowner Story",
+    quote: "Watch a real walkthrough and hear firsthand how Dream Doors Constructions managed every stage from blueprint to handover.",
+    image: "assets/hero-villa.jpg",
+    isPlaceholder: true,
   },
   {
-    quote: "[PLACEHOLDER: Add a client review highlighting material quality, customisable raw materials, and engineer responsiveness.]",
-    author: "[Homeowner Name]",
-    meta: "[40×60 Villa · Location, Bengaluru]",
+    type: "text",
+    location: "Bengaluru",
+    pkg: "SUPERIOR",
+    floors: "G+2",
+    author: "Rajesh & Kavitha Nair", // Sample name — replace with real client name before launch
+    quote: "With a busy work schedule, we needed a team we could trust. Regular site updates, clear communication, and complete in-house execution kept our build right on schedule.",
+    image: "assets/tour-miscellaneous.jpg",
+    isPlaceholder: true,
   },
   {
-    quote: "[PLACEHOLDER: Add a client quote about how software visualisation helped them plan their dream kitchen and interiors.]",
-    author: "[Homeowner Name]",
-    meta: "[30×50 Duplex · Location, Bengaluru]",
+    type: "text",
+    location: "Bengaluru",
+    pkg: "GRANDEUR",
+    floors: "G+3",
+    author: "Prashanth Kulkarni", // Sample name — replace with real client name before launch
+    quote: "Every material specification matched what was agreed upfront—zero hidden surprises. From the RCC structure to the final finish, the quality checks gave our family real peace of mind.",
+    image: "assets/tour-flooring-superior.jpg",
+    isPlaceholder: true,
   },
 ];
 

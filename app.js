@@ -1146,36 +1146,92 @@
       ).join("");
     $("#brandsGrid").innerHTML = renderBrandTiles(false) + renderBrandTiles(true);
 
-    $("#portfolioGrid").innerHTML = PORTFOLIO_PROJECTS.map(
-      (proj) => `
-      <article class="project-card">
-        <div class="project-thumb">
-          <img src="${proj.image}" alt="${proj.title}" loading="lazy" />
-          <span class="project-pkg-badge">${proj.packageUsed}</span>
-        </div>
-        <div class="project-body">
-          <h3>${proj.title}</h3>
-          <div class="project-meta">
-            <span>${proj.location}</span>
-            <span>&middot;</span>
-            <span>${proj.plot}</span>
-            <span>&middot;</span>
-            <span>${proj.area}</span>
+    const storiesGrid = $("#testimonialsGrid");
+    if (storiesGrid) {
+      storiesGrid.innerHTML = TESTIMONIALS.map((t, idx) => {
+        const isVideo = t.type === "video";
+        const playOverlay = isVideo
+          ? `<button type="button" class="story-play-btn" data-video-idx="${idx}" aria-label="Play homeowner testimonial video">
+               <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                 <path d="M8 5v14l11-7z"/>
+               </svg>
+             </button>
+             <span class="story-video-badge">&#9654; Video Story</span>`
+          : "";
+        return `
+        <article class="story-card${isVideo ? " story-card-video" : ""}"${isVideo ? ` data-video-card="${idx}"` : ""}>
+          <img class="story-bg" src="${t.image}" alt="${t.author} — ${t.location} home" loading="lazy" />
+          <div class="story-scrim" aria-hidden="true"></div>
+          ${playOverlay}
+          <div class="story-content">
+            <div class="story-location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+              </svg>
+              <span>${t.location}</span>
+            </div>
+            <div class="story-chips">
+              <span class="story-chip">${t.pkg}</span>
+              <span class="story-chip">${t.floors}</span>
+            </div>
+            <h3 class="story-author">${t.author}</h3>
+            <p class="story-quote">${t.quote}</p>
           </div>
-        </div>
-      </article>`
-    ).join("");
+        </article>`;
+      }).join("");
 
-    $("#testimonialsGrid").innerHTML = TESTIMONIALS.map(
-      (t) => `
-      <article class="testimonial-card">
-        <p class="testimonial-quote">“${t.quote}”</p>
-        <div>
-          <div class="testimonial-author">${t.author}</div>
-          <div class="testimonial-meta">${t.meta}</div>
-        </div>
-      </article>`
-    ).join("");
+      const videoModal = $("#videoStoryModal");
+      const videoFrame = $("#videoModalFrame");
+      const videoClose = $("#videoModalClose");
+
+      function closeVideoModal() {
+        if (!videoModal || videoModal.hidden) return;
+        videoModal.hidden = true;
+        document.body.classList.remove("popup-open");
+        if (videoFrame) videoFrame.innerHTML = "";
+      }
+
+      function openVideoStory(idx) {
+        const item = TESTIMONIALS[idx];
+        if (!item || !videoModal || !videoFrame) return;
+        const vid = (item.youtubeId || "").trim();
+        if (vid) {
+          videoFrame.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0" title="${item.author}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+        } else {
+          videoFrame.innerHTML = `
+            <div class="video-placeholder-msg">
+              <div class="video-placeholder-icon">&#9654;</div>
+              <h3>Video Story Ready to Connect</h3>
+              <p>Upload your 800&nbsp;MB testimonial video to <strong>YouTube</strong> (Public or Unlisted), then paste the video ID into <code>youtubeId</code> inside <code>data.js</code>.</p>
+            </div>`;
+        }
+        videoModal.hidden = false;
+        document.body.classList.add("popup-open");
+      }
+
+      storiesGrid.querySelectorAll("[data-video-idx]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openVideoStory(parseInt(btn.getAttribute("data-video-idx"), 10));
+        });
+      });
+
+      storiesGrid.querySelectorAll("[data-video-card]").forEach((card) => {
+        card.addEventListener("click", () => {
+          openVideoStory(parseInt(card.getAttribute("data-video-card"), 10));
+        });
+      });
+
+      if (videoClose) videoClose.addEventListener("click", closeVideoModal);
+      if (videoModal) {
+        videoModal.addEventListener("click", (e) => {
+          if (e.target === videoModal) closeVideoModal();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && videoModal && !videoModal.hidden) closeVideoModal();
+      });
+    }
 
     $("#faqList").innerHTML = FAQS.map(
       (item, idx) => `

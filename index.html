@@ -34,7 +34,6 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Primary">
         <a href="#compare">Packages</a>
-        <a href="#projects">Our Work</a>
         <a href="#calculator">Cost Calculator</a>
         <a href="#brands">Brands</a>
         <a href="#faqs">FAQs</a>
@@ -239,36 +238,18 @@
     </div>
   </section>
 
-  
-
-  <!-- ========================================================================
-       Our Work & Homeowner Stories
-       ======================================================================== -->
-  <section class="section" id="projects">
+  <section class="section stories-section" id="testimonials">
     <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">Our Work <span class="placeholder-tag">Draft Placeholders</span></div>
-        <h2 class="section-title">Featured Residences in Bengaluru</h2>
-        <p class="section-lead">
-          Swap these sample cards in <code>data.js</code> with your real completed Bengaluru homes, plot sizes, and site photographs.
-        </p>
+      <div class="section-header stories-header">
+        <h2 class="section-title">Homeowner Stories</h2>
+        <p class="section-lead">Hear from families who built their homes in Bengaluru with us</p>
       </div>
-      <div class="portfolio-grid" id="portfolioGrid"></div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="testimonials">
-    <div class="container">
-      <div class="section-header center">
-        <div class="eyebrow">Homeowner Stories <span class="placeholder-tag">Draft Placeholders</span></div>
-        <h2 class="section-title">What Families Say About Building With Us</h2>
-      </div>
-      <div class="testimonials-grid" id="testimonialsGrid"></div>
+      <div class="stories-grid" id="testimonialsGrid"></div>
     </div>
   </section>
 
 <!-- Interactive Construction Cost Calculator -->
-  <section class="section" id="calculator">
+  <section class="section section-alt" id="calculator">
     <div class="container">
       <div class="section-header">
         <div class="eyebrow">Instant Budget Planner</div>
@@ -372,7 +353,7 @@
 
 
   <!-- FAQs -->
-  <section class="section section-alt" id="faqs">
+  <section class="section" id="faqs">
     <div class="container">
       <div class="section-header center">
         <div class="eyebrow">Common Questions</div>
@@ -436,7 +417,6 @@
         </div>
         <div class="footer-links">
           <a href="#compare">Packages</a>
-          <a href="#projects">Our Work</a>
           <a href="#calculator">Cost Calculator</a>
           <a href="#brands">Brands</a>
           <a href="#faqs">FAQs</a>
@@ -531,6 +511,18 @@
           </button>
         </form>
       </div>
+    </div>
+  </div>
+
+    <!-- Video Testimonial Lightbox Modal -->
+  <div class="video-modal-backdrop" id="videoStoryModal" role="dialog" aria-modal="true" aria-label="Homeowner Video Story" hidden>
+    <div class="video-modal-dialog">
+      <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="video-modal-frame" id="videoModalFrame"></div>
     </div>
   </div>
 

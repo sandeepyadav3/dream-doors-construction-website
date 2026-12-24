@@ -4377,3 +4377,314 @@ body {
     height: 52px;
   }
 }
+
+
+/* ==========================================================================
+   Homeowner Stories — Tall Photo-Backed Video + Review Cards
+   ========================================================================== */
+.stories-section {
+  background: var(--cream);
+}
+
+.stories-header {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.stories-header .section-title {
+  margin-bottom: 8px;
+}
+
+.stories-header .section-lead {
+  margin: 0;
+  color: var(--muted);
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.story-card {
+  position: relative;
+  min-height: 440px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #141414;
+  box-shadow: 0 14px 36px rgba(16, 16, 16, 0.16);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.story-card-video {
+  cursor: pointer;
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(16, 16, 16, 0.24);
+}
+
+.story-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.55s ease;
+}
+
+.story-card:hover .story-bg {
+  transform: scale(1.04);
+}
+
+.story-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.22) 38%,
+    rgba(0, 0, 0, 0.86) 66%,
+    rgba(0, 0, 0, 0.96) 100%
+  );
+}
+
+.story-video-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(15, 15, 15, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.story-play-btn {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 66px;
+  height: 66px;
+  padding: 0 0 0 4px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: var(--terracotta);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.story-card-video:hover .story-play-btn {
+  transform: translate(-50%, -50%) scale(1.09);
+  background: var(--terracotta-dark);
+}
+
+.story-content {
+  position: relative;
+  z-index: 2;
+  padding: 24px 22px 26px;
+  color: #ffffff;
+}
+
+.story-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 10px;
+}
+
+.story-location svg {
+  color: #fb923c;
+  flex-shrink: 0;
+}
+
+.story-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.story-chip {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.story-author {
+  font-family: var(--font-sans);
+  font-size: 1.22rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.story-quote {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0;
+}
+
+.stories-cta-row {
+  margin-top: 28px;
+}
+
+/* Video Story Lightbox Modal */
+.video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 12, 14, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.video-modal-backdrop[hidden] {
+  display: none;
+}
+
+.video-modal-dialog {
+  position: relative;
+  width: min(880px, 100%);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0d0f11;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+}
+
+.video-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 15, 15, 0.8);
+  color: #ffffff;
+  line-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.video-modal-close:hover {
+  background: var(--terracotta);
+}
+
+.video-modal-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-modal-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-placeholder-msg {
+  padding: 32px;
+  text-align: center;
+  color: #e5e7eb;
+  max-width: 480px;
+}
+
+.video-placeholder-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  padding-left: 3px;
+}
+
+.video-placeholder-msg h3 {
+  font-size: 1.2rem;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.video-placeholder-msg p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+}
+
+.video-placeholder-msg code {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .stories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .stories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-card {
+    min-height: 390px;
+  }
+
+  .stories-header {
+    text-align: center;
+  }
+
+  .stories-cta-row {
+    text-align: center;
+  }
+}
