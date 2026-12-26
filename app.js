@@ -1158,16 +1158,14 @@
              </button>
              <span class="story-video-badge">&#9654; Video Story</span>`
           : "";
+        const vidId = isVideo ? (t.youtubeId || "").trim() : "";
+        const cardImg = vidId ? `https://img.youtube.com/vi/${encodeURIComponent(vidId)}/maxresdefault.jpg` : t.image;
+        const imgFallback = vidId
+          ? ` onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://img.youtube.com/vi/${encodeURIComponent(vidId)}/hqdefault.jpg';}else{this.onerror=null;this.src='${t.image}';}"`
+          : "";
         return `
         <article class="story-card${isVideo ? " story-card-video" : ""}"${isVideo ? ` data-video-card="${idx}"` : ""}>
-          const vidId = isVideo ? (t.youtubeId || "").trim() : "";
-          const cardImg = vidId ? `https://img.youtube.com/vi/${encodeURIComponent(vidId)}/maxresdefault.jpg` : t.image;
-          const imgFallback = vidId
-            ? ` onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://img.youtube.com/vi/${encodeURIComponent(vidId)}/hqdefault.jpg';}else{this.onerror=null;this.src='${t.image}';}"`
-            : "";
-          return `
-          <article class="story-card${isVideo ? " story-card-video" : ""}"${isVideo ? ` data-video-card="${idx}"` : ""}>
-            <img class="story-bg" src="${cardImg}"${imgFallback} alt="${t.author} — ${t.location} home" loading="lazy" />
+          <img class="story-bg" src="${cardImg}"${imgFallback} alt="${t.author} — ${t.location} home" loading="lazy" />
           <div class="story-scrim" aria-hidden="true"></div>
           ${playOverlay}
           <div class="story-content">
