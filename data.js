@@ -727,7 +727,7 @@ const PORTFOLIO_PROJECTS = [
 const TESTIMONIALS = [
   {
     type: "video",
-    youtubeId: "", // TODO: Paste your YouTube video ID here (e.g., "dQw4w9WgXcQ")
+    youtubeId: "fcjU2h5a4d4", // TODO: Paste your YouTube video ID here (e.g., "dQw4w9WgXcQ")
     location: "Bengaluru",
     pkg: "PREMIUM",
     floors: "G+2",
