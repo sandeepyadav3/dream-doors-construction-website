@@ -1122,7 +1122,7 @@
     $("#calcResFormula").textContent = `${calcState.sqft.toLocaleString("en-IN")} sq.ft × ${floors} ${floors === 1 ? "Floor" : "Floors"} (${floorTag})`;
     $("#calcResArea").textContent = `${totalArea.toLocaleString("en-IN")} sq.ft`;
     $("#calcResHeight").textContent = pkg.highlights.floorHeight;
-    $("#calcResSump").textContent = sumpItem ? sumpItem.value.split(",")[0] : "Customisable";
+    $("#calcResSump").textContent = sumpItem ? sumpItem.value.split(", ")[0] : "Customisable";
   }
 
   // 7. Brands, Process, Portfolio, Testimonials, FAQs, Contact
